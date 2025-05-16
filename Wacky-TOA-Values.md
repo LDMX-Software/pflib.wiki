@@ -1,3 +1,7 @@
+This has been seen across a variety of pflib versions most prominently v3.0.0 and v3.1.0.
+The main reason this occurs is because no additional configuration parameters have been applied which would have given the TOA a reasonable threshold.
+i.e Its as if a pedestal run `DAQ -> PEDESTAL` was done after the parameters were cleared `ROC -> HARD_RESET` (but there was enough time for ambient noise to start triggering the TOA)
+
 ### Problem
 Seeing multiples of 128+4 and/or pseudo-random values in the TOA field of the samples.
 
