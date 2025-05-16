@@ -1,0 +1,13 @@
+### Problem
+Seeing multiples of 128+4 and/or pseudo-random values in the TOA field of the samples.
+
+### Explanation
+The core issue is that the TOA threshold is too low.
+When the TOA threshold is too low, the TOA can be triggered by normal electronic noise.
+To add to this issue, there is some feedback in the system where the TOA firing adds more noise into the system (which can then trigger more TOAs to fire).
+The actual 128+4 pattern comes from some internal aspects of how the TOA value is determined.
+
+### Solution
+The long term solution is to actual tune the `toa_vref` parameter so that the TOA doesn't fire on normal electronic noise.
+This can only be done after tuning the pedestals, so in the short term, you should use the `mask_toa` parameter to disable the TOA entirely.
+The `mask_toa` parameter actually masks the discriminator on the chip so it prevents the TOA from firing.
