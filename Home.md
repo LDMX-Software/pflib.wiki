@@ -5,12 +5,23 @@ As a true wiki, this is just a dumping ground for notes.
 > [!CAUTION]
 > Since the code in pflib and our knowledge of the chips is evolving rapidly, please make sure to specify the pflib version you are using as well as any chip-setup that you did (relative to a `HARD_RESET` e.g. parameters you applied).
 
-Make sure to re-configure the build when re-building pflib (unless you are actively developing) so that the version stored in the pflib code aligns with the version of the source code.
+<details>
+<summary>Version Tag Before v3.1.2</summary>
+Versions of pflib before v3.1.2 deduced the version at configure time and not at compile time,
+so you needed to make sure to re-configure the build whenever you wanted to re-build pflib
+so that the version stored in the binaries aligns with the version of the source code.
+
 ```
 cd build/
 cmake .. && make
 ```
+
 This will _not_ force re-building of files that would not have otherwise needed to be rebuilt.
+
+v3.1.2 pflib resolved this by deducing the version at compile-time, allowing the compiler to
+re-build the version target and any downstream binaries if need be.
+
+</details>
 
 ## Other Documents
 - [HGCROC3b Work-in-Progress Manual](https://ldmx-software.github.io/pflib/HGCROC3b_Working_Document_v1.1.pdf) (from 2023)
