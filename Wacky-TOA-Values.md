@@ -1,4 +1,4 @@
-= This was due to a bug in the firmware.
+# This was due to a bug in the firmware.
 
 ---
 
