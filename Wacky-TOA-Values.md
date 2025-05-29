@@ -1,4 +1,6 @@
-Almost certainly due to a bug in the Firmware.
+= This was due to a bug in the firmware.
+
+---
 
 This has been seen across a variety of pflib versions most prominently v3.0.0 and v3.1.0.
 The main reason this occurs is because no additional configuration parameters have been applied which would have given the TOA a reasonable threshold.
