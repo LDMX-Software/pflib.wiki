@@ -1,6 +1,6 @@
 Firmware available on [Google Drive](https://drive.google.com/drive/u/0/folders/1idyBC5C-T-S8Z0fHYMGeBwHsVo6OhXoj) hosted by Jeremy.
 
-### 20250529
+### 20250529_120007-10dbd92
 Patched an issue with the data alignment causing nibbles of data to be shuffled within a word.
 
 You can actually observe the bug on prior versions of the firmware.
