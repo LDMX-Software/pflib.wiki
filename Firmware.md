@@ -6,9 +6,18 @@ Patched an issue with the data alignment causing nibbles of data to be shuffled 
 You can actually observe the bug on prior versions of the firmware.
 After aligning the elinks, change the idle frame and then observe the elinks.
 ```
-ELINKS->AUTO
-ROC->POKE DIGITALHALF_0 IDLEFRAME 0x1234567
-ELINKS->SPY 0
+ELINKS
+AUTO
+EXIT
+ROC
+POKE
+DIGITALHALF_0
+IDLEFRAME
+0x1234567
+EXIT
+ELINKS
+SPY
+0
 ```
 This last command would return `0xa5274163` instead of the expected `0xa1234567`.
 
