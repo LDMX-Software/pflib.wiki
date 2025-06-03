@@ -1,5 +1,23 @@
 Firmware available on [Google Drive](https://drive.google.com/drive/u/0/folders/1idyBC5C-T-S8Z0fHYMGeBwHsVo6OhXoj) hosted by Jeremy.
 
+# Status Check
+You can make sure that the firmware compatible with the HGCROC is active by looking in `/opt/ldmx-firmware/`.
+For example
+```sh
+[eichl008@umn-zcu102-ldmx ~]$ ls -l /opt/ldmx-firmware/
+total 8
+lrwxrwxrwx 1 root root   30 May 29 17:01 active -> /opt/ldmx-firmware/hcal-zcu102
+drwxr-xr-x 3 root root 4096 May 29 17:01 hcal-zcu102
+drwxr-xr-x 3 root root 4096 Apr 11 16:37 lpgbt-zcu102
+```
+You can check the version of this firmware by inspecting the name of the installed RPM.
+```
+[eichl008@umn-zcu102-ldmx ~]$ rpm -qa '*hcal-zcu102*'
+ldmxfw-hcal-zcu102-20250529_120007-10dbd92.noarch
+```
+
+# Versions
+
 ### 20250529_120007-10dbd92
 Patched an issue with the data alignment causing nibbles of data to be shuffled within a word.
 
