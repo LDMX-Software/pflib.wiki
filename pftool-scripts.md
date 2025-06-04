@@ -21,7 +21,7 @@ A few notes:
 - Lines started with `#` are comments and ignored by the script
 - Like when interacting with the menu directly, the commands are case insensitive. I've used all lower case here because I think that looks nicer, but you can choose whatever you want.
 - The last line with `exit` leaves `pftool` after executing the script. If you omit this line, you will then be left with in the interactive session of `pftool` like normal.
-- **This scripting mechanism is purposefully kept rudimentary. If you find yourself writing a lot of these scripts, you probably want to instead write a new command into the `pftool` menu instead.**
+- **This scripting mechanism is purposefully kept rudimentary. If you find yourself writing a lot of these scripts, you probably want to write a new command into the `pftool` menu instead.**
 
 Running this script looks like
 ```
