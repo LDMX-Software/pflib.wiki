@@ -26,10 +26,10 @@ A few notes:
 Running this script looks like
 ```
 [eichl008@umn-zcu102-ldmx build]$ ./pftool -z -s script.pftool 
-(2025-06-04 14:37:46) [pftool]  info: Loading ${CWD}/pftoolrc
-(2025-06-04 14:37:46) [pftool]  info: connecting from ZCU in Fiberless mode
-(2025-06-04 14:37:46) [pftool]  info: pflib version: 3.2.0 (v3.2.0-3-g00dced4f-dirty)
-(2025-06-04 14:37:46) [pftool]  info: fw version   : ldmxfw-hcal-zcu102-20250529_120007-10dbd92.noarch
+(2025-06-04 14:41:01) [pftool]  info: Loading ${CWD}/pftoolrc
+(2025-06-04 14:41:01) [pftool]  info: connecting from ZCU in Fiberless mode
+(2025-06-04 14:41:01) [pftool]  info: pflib version: 3.2.0 (v3.2.0-2-g4fa468af)
+(2025-06-04 14:41:01) [pftool]  info: fw version   : ldmxfw-hcal-zcu102-20250529_120007-10dbd92.noarch
  >  daq
  >  status
           Enabled: false
