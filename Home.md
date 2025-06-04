@@ -24,10 +24,9 @@ re-build the version target and any downstream binaries if need be.
 </details>
 
 ## Other Documents
-- [HGCROC3b Work-in-Progress Manual](https://ldmx-software.github.io/pflib/HGCROC3b_Working_Document_v1.1.pdf) (from 2023)
-
-Hosted on FNAL Indico so will need to login to access.
+Hosted on FNAL Indico so will need to login to access, ask on #hcal-electronics in the LDMX slack if you do not have FNAL Indico access.
 - [CMS HGCROC Tuning Procedure](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259296/TB_QC_Mekhala_UMD_10July2024.pdf)
+- [HGCROC3 Spec v2.0](https://edms.cern.ch/ui/file/2324379/1/HGCROC3_Spec_Working_Document_v2.0.pdf)
 - [H2GCROC3 Datasheet 1.2](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259645/H2GCROC3_datasheet_1_2.pdf)
 - [ECOND Specification Working Document](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259297/ECON-D_specification_working_doc_v1.4_5jan2023.pdf) (_working_ document, feedback about confusing/incorrect points welcome)
 - [ECOND Data Formats Working Document](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259298/dataformats_with_econ.pdf) (_working_ document, feedback about confusing/incorrect points welcome)
