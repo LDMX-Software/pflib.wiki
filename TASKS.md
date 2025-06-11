@@ -22,6 +22,8 @@ The command then goes through the different rows of the CSV and does a data coll
 - File of parameter points
   - The CSV file containing the parameter points to scan
   - The reason we use an intermediate file is so that you (the user) can construct the CSV file however you like. For example, a simple Python script could prepare a parameter points file containing arbitrary parameters and values for you.
+- Output file path
+  - path to output pflib CSV file
 
 ## Output
 The output file will look like a CSV except with the first line being JSON starting with a `#`.
@@ -42,34 +44,40 @@ referencevoltage_0.calib
 2048
 ```
 
-Example commands to enter into pftool:
+Example pftool input/output view:
 ```
-TASKS
-GEN_SCAN
-# N events per parameter point
-1
-# Channel to select
-0
-# Trigger type
-CHARGE
-# Are there parameter to set constant for the whole scan?
-Y
-# Page:
-REFERENCEVOLTAGE_0
-# Parameter:
-INTCTEST
-# Value
-1
-# done adding more parameters?
-N
-# Page:
-CH_0
-# Parameter:
-LOWRANGE
-# Value
-1
-# done adding more parameters?
-Y
-# file of parameter points:
-rough-calib-ampl-scan.csv
+ > GEN_SCAN 
+Number of events per parameter point:  [1] 
+Channel to select:  [42] 0
+Trigger type: CHARGE 
+Are there parameters to set constant for the whole scan?  (Y/N)  [N] Y
+Page: REFERENCEVOLTAGE_0
+Parameter: INTCTEST 
+Value: 1
+Done?  (Y/N)  [N] 
+Page: CH_0 
+Parameter: LOWRANGE 
+Value: 1
+Done?  (Y/N)  [N] Y
+File of parameter points: rough-calib-ampl-scan.csv 
+(2025-06-11 20:07:20) [pftool.tasks]  info: loading parameter points file...
+(2025-06-11 20:07:20) [pftool.tasks]  info: successfully loaded parameter points
+Filename:  [../data/rough-calib-ampl-scan-2025-06-11-200720.csv] 
+(2025-06-11 20:08:29) [pftool.tasks]  info: running test parameter point 0 / 6
+(2025-06-11 20:08:29) [pftool.tasks]  info: running test parameter point 1 / 6
+(2025-06-11 20:08:29) [pftool.tasks]  info: running test parameter point 2 / 6
+(2025-06-11 20:08:29) [pftool.tasks]  info: running test parameter point 3 / 6
+(2025-06-11 20:08:29) [pftool.tasks]  info: running test parameter point 4 / 6
+(2025-06-11 20:08:29) [pftool.tasks]  info: running test parameter point 5 / 6
+```
+And the output file looks like
+```
+# {"parameter_points_file":"rough-calib-ampl-scan.csv","channel":0,"nevents_per_point":1,"trigger":"CHARGE","scan_wide_params":{"CH_0":{"LOWRANGE":1},"REFERENCEVOLTAGE_0":{"INTCTEST":1}}}
+referencevoltage_0.calib,Tp,Tc,adc_tm1,adc,tot,toa
+64,false,false,198,206,-1,0
+128,false,false,199,211,-1,0
+256,false,false,195,226,-1,0
+512,false,false,199,251,-1,0
+1024,false,false,198,305,-1,0
+2048,false,false,199,410,-1,0
 ```
