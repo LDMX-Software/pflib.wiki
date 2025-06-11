@@ -21,6 +21,7 @@ The command then goes through the different rows of the CSV and does a data coll
   - The user can additionally set any number of "scan wide" parameters which will be applied for the all of the runs within the scan. The scan wide parameters along with the other inputs are written into the JSON header of the output CSV file.
 - File of parameter points
   - The CSV file containing the parameter points to scan
+  - The reason we use an intermediate file is so that you (the user) can construct the CSV file however you like. For example, a simple Python script could prepare a parameter points file containing arbitrary parameters and values for you.
 
 ## Output
 The output file will look like a CSV except with the first line being JSON starting with a `#`.
