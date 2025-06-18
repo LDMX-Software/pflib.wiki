@@ -31,3 +31,64 @@ Hosted on FNAL Indico so will need to login to access, ask on #hcal-electronics 
 - [ECOND Specification Working Document](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259297/ECON-D_specification_working_doc_v1.4_5jan2023.pdf) (_working_ document, feedback about confusing/incorrect points welcome)
 - [ECOND Data Formats Working Document](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259298/dataformats_with_econ.pdf) (_working_ document, feedback about confusing/incorrect points welcome)
 
+---
+
+## pflib Dependencies
+- Compiler supporting C++20
+- CMake
+- readline
+- yaml-cpp
+
+Specifically, pflib is mostly tested in the standardized image Jeremy has shared via Google Drive.
+
+### ZCU Image
+Layer | Description
+---|---
+OS | AlmaLinux 9.4
+gcc | 11.4.1
+cmake | 3.26.5
+readline | 8.1
+yaml-cpp | 0.6.3
+
+## Brief History
+Versions 1 and 2 were designed with a different board setup where we were connecting to
+an intermediate *P*olar*F*ire board (hence the `pf` in the name) that connected to the HGCROC.
+This mode was used for a preliminary testbeam and a lot of additional development was done
+on top of the basic setup.
+We have now switched to a connection where we SSH to a ZCU board which then connects to
+the HGCROC directly. This connection has been enabled after branching off of v2.0.6
+and is the new `main` branch which has led to a weird branch structure.
+```
+                 v2.0.6 tag
+                 |
+--o--o--o--o--o--o--o--o--o--o--o <- `main` branch where releases v3 and above will be
+                  \
+                   \o--o--o--o--o--o <- `v2` branch with releases >v2.0.6 and <v3
+```
+We (Jeremy and Tom) have decided to do this so that we can pick and choose which
+features that were developed for the testbeam to copy over to the new connection
+structure. Some of them rely on the old connection structure and so do not work
+with the new structure.
+
+## YAML->Register "Compilation"
+The more detailed documentation for this compilation can be found in the pflib/Compile.h file.
+The \hgcrocmanual is also a decent reference since that is where most of the parameter names are pulled from.
+
+Translating YAML files containing named settings and their values into actual register values that can be written to the chip requires a (you guessed it) YAML parser.
+I have chosen to use [yaml-cpp](https://github.com/jbeder/yaml-cpp) which is very light and easy to install.
+v0.6.3 is installed in the ZCU image Jeremy has shared.
+
+**Note**: Make sure to build yaml-cpp with the `YAML_BUILD_SHARED_LIBS=ON` cmake option so that we can link it properly to our code.
+
+An outline of the terminal commands necessary to install yaml-cpp is given below.
+
+```
+mkdir yaml-cpp
+wget -q -O - \
+  https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-0.7.0.tar.gz |\
+  tar xz --strip-components=1 --directory yaml-cpp
+cd yaml-cpp
+cmake -B build -S . -DYAML_BUILD_SHARED_LIBS=ON
+cd build
+make install
+```
