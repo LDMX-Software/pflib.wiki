@@ -78,3 +78,12 @@ And then you can use the other `just` recipes to configure, build, and test pfli
 ```
 just configure build test
 ```
+
+## Sharing `pftool` Sessions
+We often want to share what we did with `pftool` with another person so that they can see what we did, how to run a specific command, or the bug we are observing.
+
+The [`script`](https://man7.org/linux/man-pages/man1/script.1.html) command is helpful for this purpose. It captures *all* output (including normally escaped sequences like backspace and ansi colors) from running with a command and writes them to an output file.
+```
+script -c './pftool -z' pftool-record.log
+```
+This command opens `pftool` like normal but records everything in the session until you exit into the `pftool-record.log` file. As mentioned earlier, this includes backspace and ansi color characters, so viewing this file with `less -R` is suggested. You can also use tools like `ansi2html` or `ansi2txt` to remove most of the escape sequences from the log file for easier viewing/sharing.
