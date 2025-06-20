@@ -9,6 +9,7 @@ EXPERT.ELINKS.AUTO
 ```
 - aligns the elinks so data can be readout
 - only needs to be done once per power cycle of the HGCROC
+- must be done before `ROC.RUNMODE` so the trigger links are sending idle words instead of pedestals
 
 ## Setup DAQ
 ```
