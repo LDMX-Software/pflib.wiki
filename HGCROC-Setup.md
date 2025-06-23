@@ -8,14 +8,15 @@ They might not work immediately, but hopefully they are a good starting point.
 EXPERT.ELINKS.AUTO
 ```
 - aligns the elinks so data can be readout
-- only needs to be done once per power cycle of the HGCROC
-- must be done before `ROC.RUNMODE` so the trigger links are sending idle words instead of pedestals
+- only needs to be done once per power cycle of the HGCROC or loading of the firmware
+- must be done before the HGCROC is put into run mode so the trigger links are sending idle words instead of pedestals
 
 ## Setup DAQ
 ```
 DAQ.SETUP.STANDARD
-ROC.RUNMODE
+ROC.RUNMODE # only needed for pflib v3.3.0 and before
 ```
-- sets up L1A capture delay and widths
-- informs HGCROC we are entering running mode
-- needs to be done once per `ROC.HARD_RESET`
+- sets up L1A capture delay and widths, defines fast control commands
+- informs HGCROC we are entering running mode and sets its L1OFFSET
+- needs to be done after a hard reset of the HGCROC (`ROC.HARDRESET`) or after the elinks are aligned
+- must be done before any data collection can be taken place
