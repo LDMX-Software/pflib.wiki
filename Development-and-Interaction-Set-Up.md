@@ -43,7 +43,7 @@ fusermount -u data
 A longer `sshfs` command can be more helpful (constructed after reading [this askubuntu thread](https://askubuntu.com/questions/1090715/fuse-bad-mount-point-mnt-transport-endpoint-is-not-connected) and looking at `man sshfs`).
 ```
 sshfs \
-  -d \ # print debug information and stay open
+  -d \ # print debug information
   -o reconnect \ # auto-attempt reconnect if connection interrupted
   -o ServerAliveInterval=15 \ # interpret connection as dropped if no response from host after 3*15 s
   -C \ # enable compression
