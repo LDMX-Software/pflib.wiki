@@ -44,8 +44,10 @@ Inputdac is a channel-wise parameter, so we do have some control over the indivi
 
 ## Recommended SiPM bias DAC values
 
-For inputdacb = 0, a recommended SiPM DAC value is then: TBD (~3500)
-For inputdacb = 32 (hopefully the default), a recommended SiPM DAC value is then: TBD (~3500)
+For inputdacb = 0, a recommended SiPM DAC value is: ~3600
+For inputdacb = 32 (hopefully the default), a recommended SiPM DAC value is: ~3520
+
+(Based on a very informal study where we found the SiPM breakdown voltage to be 37.6 V) 
 
 # LED Flashing
 
@@ -59,4 +61,4 @@ But just like for the SiPM bias DAC, there is some variation between channels:
 
 ## Recommended LED DAC values
 
-TBD (But a reasonable range of LED-capacitor voltages have been between DAC = 2000 for a very small pulse, to DAC = 3500 for one that saturates the pre-amp over several bunch crossings. This corresponds to voltages roughly from 5V to 8.5 V).
+From 2000 to 3500. 
