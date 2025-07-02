@@ -45,6 +45,7 @@ Inputdac is a channel-wise parameter, so we do have some control over the indivi
 ## Recommended SiPM bias DAC values
 
 For inputdacb = 0, a recommended SiPM DAC value is: ~3600
+
 For inputdacb = 32 (hopefully the default), a recommended SiPM DAC value is: ~3520
 
 (Based on a very informal study where we found the SiPM breakdown voltage to be 37.6 V) 
