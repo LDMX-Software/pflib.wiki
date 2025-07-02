@@ -34,11 +34,13 @@ To complicate things slightly, note that the voltage between ground and the BIAS
 
 This offset is controllable on the HGCROC with the 6-bit inputdac (sometimes inputdacb) parameter. By _increasing_ inputdac, we _decrease_ this voltage offset, thus _increasing_ the voltage over the SiPM. 
 
-If you have a CMB with exposed SiPM prongs, you can measure between them and ground to see this offset. One measurement of how inputdac relates to the offset is shown here:
+If you have a CMB with exposed SiPM prongs, you can measure between them and ground to see this offset. One particular example of how inputdac relates to the offset is shown here:
 
 ![image](https://github.com/user-attachments/assets/b4015a1b-d230-48cf-b36b-4af822439046)
 
-Quite linear for the most part, except at the ends. The chip default for inputdac is set to 0, which the plot shows to be a very non-linear region, and by having it at 0 doesn't leave us any room to decrease it. In future default config files we would like to set this parameter to 32, but then we would have to adjust our recommended SiPM bias DAC values accordingly. Just something to remember.
+I assume that this curve looks similar for all channels, but I've only seen this one measurement. Something to study in the future. 
+
+It is quite linear for the most part, except at the ends. The chip default for inputdac is set to 0, which the plot shows to be a very non-linear region, and by having it at 0 doesn't leave us any room to decrease it. In future default config files we would like to set this parameter to 32, but then we would have to adjust our recommended SiPM bias DAC values accordingly. Just something to remember.
 
 Inputdac is a channel-wise parameter, so we do have some control over the individual SiPMs, unlike the bias DAC on the board which always controls a whole CMB. In CMS they tune this parameter to ensure that every SiPM has the same gain. 
 
