@@ -1,6 +1,6 @@
 You can find detailed characterization measurements of your own boards [here](https://www.hep.lu.se/staff/osterman/ldmx/hgcrocinfo.php )
 
-# Note on the cabling
+# Cabling
 
 The SiPM and LED capacitor voltages are controlled per-CMB, so in groups of four channels. The different HDMI ports on the board are labeled J1 to J16 (in small print near the ports). If you look at the board from the front, you see them placed in this order:
 ![image](https://github.com/user-attachments/assets/fcc9c94a-a1f0-4245-8e92-127ad2d2f356)
@@ -8,13 +8,15 @@ In software, we have decided to used a zero-based indexing from 0 to 15 instead.
 
 E.g. if you bias port J1 ("channel 0" in software), then the four HGCROC channels 0-3 will be biased. 
 
+If your HGCROC board is in one of the lower two slots on the backplane, remember that it is mounted upside down, so the port numbering is reversed.  
+
 # SiPM Bias
 
-You can find the data sheet for the Hamamatsu S14160-3015PS [here](https://www.hamamatsu.com/eu/en/product/optical-sensors/mppc/mppc_mppc-array/S14160-3015PS.html). There we note that the breakdown voltage is at 38 +- 3 V, and a recommended operating voltage is V_BR + 4 V, i.e. 42+-3 V. As all our SiPMs (as of writing) come from the same reel, they should all have roughly the same breakdown voltage +- 0.1 V. 
+You can find the data sheet for the Hamamatsu S14160-3015PS [here](https://www.hamamatsu.com/eu/en/product/optical-sensors/mppc/mppc_mppc-array/S14160-3015PS.html). There we note that the breakdown voltage is at 38 +- 3 V, and a recommended operating voltage is V_BR + 4 V, i.e. 42+-3 V. As all our SiPMs (as of writing) come from the same reel, they should all have roughly the same breakdown voltage +- 0.1 V.
 
-We have found the breakdown voltage to be: TBD
+One informal measurement of the breakdown voltage gave the number: 37.6 V (But I'm not so sure about this /Erik)
 
-You can also note that the gain is very linear with the voltage, and we might want to apply an overvoltage beyond the nominal for single-photon-spectrum studies. 
+You can also note in the datasheet that the gain is very linear with the voltage, and we might want to apply an overvoltage beyond the nominal for single-photon-spectrum studies. 
 
 ## Bias DACs
 
