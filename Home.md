@@ -25,6 +25,7 @@ re-build the version target and any downstream binaries if need be.
 
 ## Other Documents
 Hosted on FNAL Indico so will need to login to access, ask on #hcal-electronics in the LDMX slack if you do not have FNAL Indico access.
+- [pflib C++ Introduction](https://indico.fnal.gov/event/70260/contributions/319544/attachments/189522/261677/EichlersmithT_pflib_2025_07_07.pdf)
 - [CMS HGCROC Tuning Procedure](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259296/TB_QC_Mekhala_UMD_10July2024.pdf)
 - [HGCROC3 Spec v2.0](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/260505/HGCROC3_Spec_Working_Document_v2.0.pdf) (Silicon HGCROC)
 - [H2GCROC3 Datasheet 1.2](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259645/H2GCROC3_datasheet_1_2.pdf) (Scintillator HGCROC)
