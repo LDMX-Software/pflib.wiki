@@ -87,3 +87,9 @@ The [`script`](https://man7.org/linux/man-pages/man1/script.1.html) command is h
 script -c './pftool -z' pftool-record.log
 ```
 This command opens `pftool` like normal but records everything in the session until you exit into the `pftool-record.log` file. As mentioned earlier, this includes backspace and ansi color characters, so viewing this file with `less -R` is suggested. You can also use tools like `ansi2html` or `ansi2txt` to remove most of the escape sequences from the log file for easier viewing/sharing.
+
+Cleaning
+```
+ansi2txt <pftool-record.log >pftool-record-no-ansi.log
+sed 's/[^[:print:]]//g' pftool-record-no-ansi.log > pftool-record-no-special.log
+```
