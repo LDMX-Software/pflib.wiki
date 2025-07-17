@@ -137,7 +137,50 @@ The CSV output format is the standard pflib format as in GEN_SCAN.
 The second row will contain information of the given parameter.
 
 ## Example
+A rough calib scan.
 
+`param_calib.csv`:
+```csv
+REFERENCEVOLTAGE_1.CALIB
+500
+525
+550
+575
+```
+Example pftool input/output view:
+```
+ > PARAMETER_TIMESCAN 
+How many events per time point?  [1] 
+Use pre-CC charge injection?  (Y/N)  [N] 
+Use highrange (Y) or lowrange (N)?  (Y/N)  [N] y
+Scan TOT? This setting reduced the samples per BX to 1  (Y/N)  [N] 
+Setting for calib pulse amplitude?  [64] 
+Channel to pulse into?  [61] 
+Starting BX?  [-1] 
+Number of BX?  [3] 10
+Filename:  [param-time-scan_20250717_100505.csv] 
+File of parameter points: ~/paramCsv/param_calib.csv
+(2025-07-17 10:05:32) [pftool.tasks]  info: loading parameter points file...
+(2025-07-17 10:05:32) [pftool.tasks]  info: successfully loaded parameter points
+(2025-07-17 10:05:32) [pftool.tasks]  info: CALIB = 500
+(2025-07-17 10:05:32) [pftool.tasks]  info: charge_to_l1a = 15
+(2025-07-17 10:05:32) [pftool.tasks]  info: TOP.PHASE_STROBE = 0
+(2025-07-17 10:05:32) [pftool.tasks]  info: TOP.PHASE_STROBE = 1
+(2025-07-17 10:05:32) [pftool.tasks]  info: TOP.PHASE_STROBE = 2
+...
+```
+And the output file looks like
+```
+# {"channel":61,"highrange":true,"preCC":false}
+time,REFERENCEVOLTAGE_1.CALIB,Tp,Tc,adc_tm1,adc,tot,toa
+0,500,true,false,233,233,-1,0
+-1.5625,500,true,false,233,233,-1,0
+-3.125,500,true,false,231,233,-1,0
+-4.6875,500,true,false,234,235,-1,0
+-6.25,500,true,false,233,231,-1,0
+-7.8125,500,true,false,233,233,-1,0
+...
+```
 
 # VT50_SCAN
 The purpose of this command is to scan the calib range for the V_t50 of the TOT. The V_t50 is the calib value when the tot efficiency is 50%.
@@ -172,6 +215,40 @@ The second and third row will contain information of the TOT threshold and calib
 Using vt50_scan.py in pflib/ana/charge/ the user can plot the tot efficiency curves for all scanned TOT thresholds.
 
 ## Example
+A VT50 scan.
 
+Example pftool input/output view:
+```
+> VT50_SCAN 
+How many events per time point? Remember that the tot efficiency's granularity depends on this number.  [20] 30
+Use pre-CC charge injection?  (Y/N)  [N] 
+Use highrange (Y) or lowrange (N)?  (Y/N)  [N] y
+Use binary (Y) or bisectional search (N)?  (Y/N)  [N] n
+Channel to pulse into?  [61] 14
+Value for TOA threshold:  [250] 
+Smallest tot threshold value (min = 0):  [300] 
+Largest tot threshold value (max = 4095):  [600] 400
+Number of steps between tot values:  [10] 
+Filename:  [vt50-scan_20250717_100957.csv] 
+(2025-07-17 10:10:00) [pftool.tasks]  info: TOT_VREF = 300
+(2025-07-17 10:10:04) [pftool.tasks]  info: Final calib is : 262 with tot_eff = 0.466667
+(2025-07-17 10:10:04) [pftool.tasks]  info: TOT_VREF = 310
+(2025-07-17 10:10:13) [pftool.tasks]  info: Ended after 25 iterations!
+Final calib is : 253 with tot_eff = 0.333333
+(2025-07-17 10:10:13) [pftool.tasks]  info: TOT_VREF = 320
+(2025-07-17 10:10:20) [pftool.tasks]  info: Final calib is : 294 with tot_eff = 0.4
+(2025-07-17 10:10:20) [pftool.tasks]  info: TOT_VREF = 330
+...
+```
+And the output file looks like
+```
+# {"channel":14,"highrange":true,"preCC":false}
+time,REFERENCEVOLTAGE_0.TOT_VREF,REFERENCEVOLTAGE_0.CALIB,Tp,Tc,adc_tm1,adc,tot,toa
+true,300,2047,true,true,238,-1,613,918
+true,300,2047,true,true,239,-1,614,918
+true,300,2047,true,true,239,-1,614,919
+true,300,2047,true,true,239,-1,614,918
+...
+```
 
 
