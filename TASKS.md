@@ -121,7 +121,7 @@ The user can do a timescan and see how the ADC is affected for a varying paramet
 - Calib
   - Select pulse charge height.
 - Channel to select
-  - This is the channel whose samples will be written into the output file. All other channel data will be discarded.
+  - The channels that charge will be simultaneously injected into. The options are either all channels from 0 to 71, or only injecting into channel 61.   
 - Start BX
   - The BX to start scanning in
 - Number of BX
@@ -141,11 +141,11 @@ A rough calib scan.
 
 `param_calib.csv`:
 ```csv
-REFERENCEVOLTAGE_1.CALIB
-500
-525
-550
-575
+REFERENCEVOLTAGE_0.CALIB
+0
+20
+40
+60
 ```
 Example pftool input/output view:
 ```
@@ -155,14 +155,14 @@ Use pre-CC charge injection?  (Y/N)  [N]
 Use highrange (Y) or lowrange (N)?  (Y/N)  [N] y
 Scan TOT? This setting reduced the samples per BX to 1  (Y/N)  [N] 
 Setting for calib pulse amplitude?  [64] 
-Channel to pulse into?  [61] 
+Pulse into channel 61 (N) or all channels (Y)?  [N] Y
 Starting BX?  [-1] 
 Number of BX?  [3] 10
 Filename:  [param-time-scan_20250717_100505.csv] 
 File of parameter points: ~/paramCsv/param_calib.csv
 (2025-07-17 10:05:32) [pftool.tasks]  info: loading parameter points file...
 (2025-07-17 10:05:32) [pftool.tasks]  info: successfully loaded parameter points
-(2025-07-17 10:05:32) [pftool.tasks]  info: CALIB = 500
+(2025-07-17 10:05:32) [pftool.tasks]  info: CALIB = 0
 (2025-07-17 10:05:32) [pftool.tasks]  info: charge_to_l1a = 15
 (2025-07-17 10:05:32) [pftool.tasks]  info: TOP.PHASE_STROBE = 0
 (2025-07-17 10:05:32) [pftool.tasks]  info: TOP.PHASE_STROBE = 1
@@ -171,14 +171,14 @@ File of parameter points: ~/paramCsv/param_calib.csv
 ```
 And the output file looks like
 ```
-# {"channel":61,"highrange":true,"preCC":false}
-time,REFERENCEVOLTAGE_1.CALIB,Tp,Tc,adc_tm1,adc,tot,toa
-0,500,true,false,233,233,-1,0
--1.5625,500,true,false,233,233,-1,0
--3.125,500,true,false,231,233,-1,0
--4.6875,500,true,false,234,235,-1,0
--6.25,500,true,false,233,231,-1,0
--7.8125,500,true,false,233,233,-1,0
+# {"highrange":true,"preCC":false}
+time,REFERENCEVOLTAGE_0.CALIB,channel,Tp,Tc,adc_tm1,adc,tot,toa
+0,0,0,true,false,191,191,-1,0
+0,0,1,true,false,239,238,-1,0
+0,0,2,true,false,191,189,-1,0
+0,0,3,true,false,222,221,-1,0
+0,0,4,true,false,235,235,-1,0
+0,0,5,true,false,203,205,-1,0
 ...
 ```
 
