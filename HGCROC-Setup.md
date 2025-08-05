@@ -4,6 +4,7 @@ They might not work immediately, but hopefully they are a good starting point.
 ## Power, Establish Connection
 - establishing physical/electronic connection would ideally only happen once during setup
 - power to the ZCU can be confirmed by checking its lights and fan for operation
+- you probably need to reload the firmware after a power-on as well: `sudo fw-loader load hcal-zcu102`
 
 ## Align ELinks
 ```
