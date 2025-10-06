@@ -16,7 +16,6 @@ Using the `dualtarget-zcu102` firmware and working on the `hcal-backplane-dev` b
 ```
 $ ./pflpgbt --do 0
 > OPTO
-> POLARITY
 > FULLSTATUS
 Polarity -- TX: 0  RX: 0
 Optical status:
