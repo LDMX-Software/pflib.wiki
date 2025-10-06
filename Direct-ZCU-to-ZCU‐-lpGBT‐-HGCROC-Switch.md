@@ -14,6 +14,10 @@ Using the `dualtarget-zcu102` firmware and working on the `hcal-backplane-dev` b
 - see READY 1
 
 ```
+$ ./pflpgbt --do 0
+> OPTO
+> POLARITY
+> FULLSTATUS
 Polarity -- TX: 0  RX: 0
 Optical status:
   BUFFBYPASS_DONE      : 0x0001
@@ -61,7 +65,7 @@ REG -> WRITE-> 0xfb -> 6 -> EXIT
 Register [0x0] 0xfb
 New value [0x2] 6
 ```
-Now the status reads as
+Now the status `GENERAL.STATUS` reads as
 ```
  > STATUS
  Communication by IC
@@ -83,7 +87,7 @@ and change the config pin so that the status is PUSM_READY
 ```
 REG -> WRITE-> 0xfb -> 6 -> EXIT
 ```
-then
+then `general.status`
 ```
  > status
  Communication by EC
