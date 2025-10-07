@@ -107,3 +107,19 @@ Number of items [1]
    150 : 92
 ```
 This implies that LPGBTMODE = 9 (0b1001) -> 10 Gbps FEC5 Simplex TX
+
+In `pftool` (currently), you need to change `IROC` so that the deduced I2C base address is correct.
+```
+ROC -> IROC -> 1
+```
+and then you should be able to interact with the ROC like normal.
+```
+$ ./pftool -z0
+ > ROC 
+ Active ROC: 0 (type_version = sipm_rocv3b)
+ > IROC 
+Which ROC to manage:  [0] 1
+type_version of the HGCROC:  [sipm_rocv3b] 
+ Active ROC: 1 (type_version = sipm_rocv3b)
+```
+Attempting to do a pedestal run caused a seg fault tho :/
