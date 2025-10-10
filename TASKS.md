@@ -250,5 +250,66 @@ true,300,2047,true,true,239,-1,614,919
 true,300,2047,true,true,239,-1,614,918
 ...
 ```
+# TRIMMING
+  ## LEVEL_PEDESTALS
+   This task tunes `trim_inv` and `dacb` to level pedestals with their link median. I.e. brings the ADC pedestal together with the same link (eRx). In the same tasks, the scan is taken, and the values can be applied to the roc. 
 
+   ###steps: 
+   * Scans on trim_inv
+   * Finds the best value of `trim_inv` per channel. Uses a linear fit to extract the slope and offset. Computes the mean of all channels in the link and finds the best trim_inv per channel so the slope of all channels is the same.  
+   * Gives the option to apply those `trim_inv` parameters to the ROC configuration.
 
+   ## INV_VREF_SCAN 
+   Scan over INV_VREF parameter. This allows us to find the best inv_vref parameter per link to trim ADC pedestals between half-rocs. 
+###Paramters:
+* Number of events per point of the scan
+* output name
+* Channel on link 0 to scan on. 
+* Channel on link 1 to scan on. 
+
+###Example of usage:
+```
+> INV_VREF_SCAN
+Number of events per point:  [1] 1
+Filename:  [inv_vref_scan_20251010_123843.csv] 
+Channel to scan on link 0 [17] 
+Channel to scan on link 1 [51] 
+```
+###output: yaml file containing the scan:
+```
+# {"scan_type":"CH_#.INV_VREF sweep","trigger":"PEDESTAL","nevents_per_point":1}
+INV_VREF,17,51
+0,533,477
+20,532,478
+[...]
+580,38,14
+600,39,14
+
+```
+
+###Analysis: 
+To get the best value for `inv_vref` per link, we can use the script:
+` ana/pedestal/inv_vref_align.py`
+
+example of usage:
+`python3 inv_vref_align.py -f ../../build/inv_vref_scan_20251010_080328.csv -o inv_vref_10oct.yaml -t 100`
+
+This will take the linear range of the scan and find (performing a linear fit) the `inv_vref` that gives the desired pedestal ADC target (-t argument). 
+
+The output will be stored in a yaml:
+
+```
+REFERENCEVOLTAGE_0:
+  INV_VREF: 524
+REFERENCEVOLTAGE_1:
+  INV_VREF: 622
+```
+
+###Apply the inv_vref values:
+Go back to `build`
+```
+> ROC.LOAD
+--- This command expects a YAML file with page names, parameter names and their values.
+Filename: inv_vref_10oct.yaml
+Update all parameter values on the chip using the defaults in the manual for any values not provided?  (Y/N)  [N] N
+```
