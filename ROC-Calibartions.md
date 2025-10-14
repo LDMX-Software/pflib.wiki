@@ -6,6 +6,7 @@ Setup the ROC:
 `./pftool –z`
  
 `DAQ.SETUP.STANDARD`
+
 `EXPERT.ELINKS.AUTO`
 
 ###Take a pedestal run and plot it:
