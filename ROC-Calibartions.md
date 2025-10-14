@@ -44,7 +44,8 @@ Channel to scan on link 1 [51]
 
 ```
 cd pflib/ana/inv_vref
-inv_vref_align.py with inv_vref_scan.csv ```
+inv_vref_align.py with inv_vref_scan.csv
+```
 
 that should have been outputted in build folder
 
