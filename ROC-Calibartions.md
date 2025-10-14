@@ -16,8 +16,8 @@ Setup the ROC:
 cd ../ana/pedestal/
 python violinplot.py ../../build/pedestal_{RUNNUMBER}.csv -o NAME_pedestal.png --ylim 100 300
 ```
-<img width="400" height="300" alt="10octout" src="https://github.com/user-attachments/assets/4ca009fe-72b0-4ac4-b4ff-42e5b213cb7b" />
 
+<img width="400" height="855" alt="init_pedestal" src="https://github.com/user-attachments/assets/cf125980-e9de-475f-9895-fc6d96476d07" />
 
 ## Pedestal trimming: trim_inv
 ```
@@ -27,6 +27,7 @@ TASKS.LEVEL_PEDESTALS
 Allow this to apply the changes to the ROC. 
 
 Take another pedestal: 
+<img width="400" height="855" alt="leveled_pedestal" src="https://github.com/user-attachments/assets/a6d3a027-496d-4622-95b6-d966528d999a" />
 
 
 See more info on the TASKS tab of this wiki. 
@@ -74,5 +75,6 @@ Update all parameter values on the chip using the defaults in the manual for any
 ```
 
 Take a new pedestal:
+<img width="400" height="855" alt="trimmed_pedestal" src="https://github.com/user-attachments/assets/b0e68d77-f058-484c-b8cd-3b243bd4331e" />
 
 
