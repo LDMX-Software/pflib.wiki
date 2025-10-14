@@ -6,7 +6,6 @@ Setup the ROC:
 `./pftool –z`
  
 `DAQ.SETUP.STANDARD`
-<img width="1005" height="855" alt="10octout" src="https://github.com/user-attachments/assets/4ca009fe-72b0-4ac4-b4ff-42e5b213cb7b" />
 
 `EXPERT.ELINKS.AUTO`
 
@@ -17,6 +16,9 @@ Setup the ROC:
 cd ../ana/pedestal/
 python violinplot.py ../../build/pedestal_{RUNNUMBER}.csv -o NAME_pedestal.png --ylim 100 300
 ```
+<img width="400" height="300" alt="10octout" src="https://github.com/user-attachments/assets/4ca009fe-72b0-4ac4-b4ff-42e5b213cb7b" />
+
+
 ## Pedestal trimming: trim_inv
 ```
 ./pftool –z
