@@ -44,9 +44,10 @@ Channel to scan on link 1 [51]
 
 ```
 cd pflib/ana/inv_vref
+inv_vref_align.py with inv_vref_scan.csv ```
 
-Run inv_vref_align.py with inv_vref_scan.csv that should have been outputted in build folder
-```
+that should have been outputted in build folder
+
 
 **Example of usage:**
 
@@ -75,6 +76,7 @@ Update all parameter values on the chip using the defaults in the manual for any
 ```
 
 Take a new pedestal:
+
 <img width="400" height="300" alt="trimmed_pedestal" src="https://github.com/user-attachments/assets/b0e68d77-f058-484c-b8cd-3b243bd4331e" />
 
 
