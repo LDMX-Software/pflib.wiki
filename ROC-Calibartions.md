@@ -9,12 +9,13 @@ Setup the ROC:
 
 `EXPERT.ELINKS.AUTO`
 
-##Take a pedestal run and plot it:
+## Take a pedestal run and plot it:
 `DAQ.PEDESTAL`
 
+```
 cd ../ana/pedestal/
 python violinplot.py ../../build/pedestal_{RUNNUMBER}.csv -o NAME_pedestal.png --ylim 100 300
-
+```
 ## Pedestal trimming: trim_inv
 ```
 ./pftool –z
