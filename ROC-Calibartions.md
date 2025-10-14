@@ -6,6 +6,7 @@ Setup the ROC:
 `./pftool –z`
  
 `DAQ.SETUP.STANDARD`
+<img width="1005" height="855" alt="10octout" src="https://github.com/user-attachments/assets/4ca009fe-72b0-4ac4-b4ff-42e5b213cb7b" />
 
 `EXPERT.ELINKS.AUTO`
 
@@ -38,11 +39,13 @@ Channel to scan on link 1 [51]
 ```
 (See more info on the TASKS tab of this wiki. )
 
+```
 cd pflib/ana/inv_vref
 
 Run inv_vref_align.py with inv_vref_scan.csv that should have been outputted in build folder
+```
 
-Example of usage:
+**Example of usage:**
 
 `python3 inv_vref_align.py -f ../../build/inv_vref_scan_20251010_080328.csv -o inv_vref_10oct.yaml -t 100`
 
