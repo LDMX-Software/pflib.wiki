@@ -32,7 +32,7 @@ Take another pedestal:
 
 See more info on the TASKS tab of this wiki. 
 
-### Pedestal trimming: Inv_vref
+## Pedestal trimming: Inv_vref
 ```
 TASKS.INV_VREF_SCAN
 Number of events per point:  [1] 1
