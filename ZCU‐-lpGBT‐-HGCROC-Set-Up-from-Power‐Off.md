@@ -3,16 +3,36 @@ By "ZCU->lpGBT->HGCROC" I mean connecting to the HGCROC via optical links from t
 
 Original development done by Jeremy at UMN, follow up testing done by Cristina and UVA.
 
-Using the `dualtarget-zcu102` firmware and working on the `hcal-backplane-dev` branch (hopefully soon to be merged).
+Using the `dualtarget-zcu102` firmware and working on the `v3.7.0` pflib.
 
 ### Set Up
-- enabling the SFP0 TX with a jumper in the ZCU
-- setting the clock with: `python3 set_refclk.py --curclk 0x24413`
-  - where `0x24413` came from the previous value of the GTHCLK
-- setting the RX polarity to 0 (it was reading as 1)
-- sending a RESET and doing a LINKTRICK
-- see READY 1
-
+Connect Hardware: enabling the SFP0 TX with a jumper in the ZCU
+Get current `GTHCLK`:
+```
+./pflpgbt --do 0
+ > OPTO
+ > FULLSTATUS
+```
+Correct the clock:
+```
+python3 -m venv venv --prompt set_refclk_venv
+. venv/bin/activate
+pip install smbus2
+python3 ../app/set_refclk.py --curclk 0x24413
+# 0x24413 is the GTHCLK from above
+```
+Make sure both RX and TX Polarity are 0.
+```
+./pflpgbt --do 0
+ > OPTO
+ > POLARITY
+```
+And then do a reset and link trick.
+```
+ > RESET
+ > LINKTRICK
+```
+Want to see a `1` in the `READY` row of `OTPO.FULLSTATUS` to continue.
 ```
 $ ./pflpgbt --do 0
 > OPTO
