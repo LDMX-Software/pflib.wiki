@@ -80,4 +80,16 @@ Take a new pedestal:
 
 <img width="400" height="300" alt="trimmed_pedestal" src="https://github.com/user-attachments/assets/b0e68d77-f058-484c-b8cd-3b243bd4331e" />
 
+## TOA alignment
 
+Run
+
+```
+TASKS.TOA_VREF_SCAN
+```
+
+When asked whether or not to save the settings to the ROC, chose YES.
+
+## TOT alignment
+
+...
