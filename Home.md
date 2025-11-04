@@ -31,6 +31,7 @@ Hosted on FNAL Indico so will need to login to access, ask on #hcal-electronics 
 - [H2GCROC3 Datasheet 1.2](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259645/H2GCROC3_datasheet_1_2.pdf) (Scintillator HGCROC)
 - [ECOND Specification Working Document](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259297/ECON-D_specification_working_doc_v1.4_5jan2023.pdf) (_working_ document, feedback about confusing/incorrect points welcome)
 - [ECOND Data Formats Working Document](https://indico.fnal.gov/event/69566/contributions/316163/attachments/187982/259298/dataformats_with_econ.pdf) (_working_ document, feedback about confusing/incorrect points welcome)
+- [ECON User Manual Website](https://econ-user-manual.docs.cern.ch/) (CERN Internal Website)
 
 ---
 
