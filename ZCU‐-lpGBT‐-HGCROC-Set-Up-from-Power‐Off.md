@@ -75,47 +75,35 @@ Optical rates:
 ```
 
 ### DAQ
-Then, to go to PUSM READY (lpGBT DAQ). It first reads as `PUSM PAUSE_FOR_DLL_CONFIG (14)` in GENERAL->STATUS. So, I used the direct access registers to change that. Both DLLCONFIGDONE and PLLCONFIGDONE need to be 1, so modify register `0xfb` to `6`
+Do:
 ```
-REG -> WRITE-> 0xfb -> 6 -> EXIT
-```
-```
-> WRITE
-Register [0x0] 0xfb
-New value [0x2] 6
+GENERAL->EXPERT_STANDARD_HCAL_DAQ
 ```
 Now the status `GENERAL.STATUS` reads as
 ```
- > STATUS
- Communication by IC
- PUSM READY (19)
-```
-Finally, for the lpGBT DAQ I do:
-```
-GENERAL->EXPERT_STANDARD_HCAL_DAQ
+> STATUS
+Communication by IC
+PUSM READY (19)
 ```
 
 ### TRG
 Now, I need to configure the lpGBT TRG, so changed the communication.
+
 ```
- > COMM
+> COMM
 Use optical communication? (Y/N)  [Y] 
 Talk to DAQ lpGBT? (Y/N)  [Y] n
 ```
-and change the config pin so that the status is PUSM_READY
+Apply the standard configuration for lpGBT TRG (comm remains as lpGBT TRG)
 ```
-REG -> WRITE-> 0xfb -> 6 -> EXIT
+ > EXPERT_STANDARD_HCAL_TRIG
+ Applied standard HCAL TRIG configuration
 ```
 then `general.status`
 ```
  > status
  Communication by EC
  PUSM READY (19)
-```
-Apply the standard configuration for lpGBT TRG (comm remains as lpGBT TRG)
-```
- > EXPERT_STANDARD_HCAL_TRIG
- Applied standard HCAL TRIG configuration
 ```
 
 ### Verify
@@ -128,11 +116,7 @@ Number of items [1]
 ```
 This implies that LPGBTMODE = 9 (0b1001) -> 10 Gbps FEC5 Simplex TX
 
-In `pftool` (currently), you need to change `IROC` so that the deduced I2C base address is correct.
-```
-ROC -> IROC -> 1
-```
-and then you should be able to interact with the ROC like normal.
+### Run pftool
 ```
 $ ./pftool -z0
  > ROC 
@@ -142,4 +126,3 @@ Which ROC to manage:  [0] 1
 type_version of the HGCROC:  [sipm_rocv3b] 
  Active ROC: 1 (type_version = sipm_rocv3b)
 ```
-Attempting to do a pedestal run caused a seg fault tho :/
