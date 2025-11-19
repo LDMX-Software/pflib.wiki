@@ -69,10 +69,11 @@ scp -r zcu:pflib/data/ data/
 ## Compiling Not on the ZCU
 Sometimes I find myself wanting to do a more major refactor or to write some code that doesn't interact directly with the ZCU/HGCROC (e.g. developing the Menu apparatus or decoding).
 These developments do *not* need to happen on the low-powered ZCU.
-I've written a `Containerfile` (in [pflib/env](https://github.com/LDMX-Software/pflib/tree/main/env)) which can be used to build a container image which mimics the ZCU environment and I've added a `justfile` to pflib since many of us already have `just`+`denv` installed for use with ldmx-sw.
+I've written some `Containerfile`s (in [pflib/env](https://github.com/LDMX-Software/pflib/tree/main/env)) which can be used to build a container image which mimics the ZCU and Bittware host environments and I've added a `justfile` to pflib since many of us already have `just`+`denv` installed for use with ldmx-sw.
 ```
-# once on your dev computer, builds the image and then initializes a denv
-just init
+# once on your dev computer
+# host = zcu or bittware-host
+just init <host>
 ```
 And then you can use the other `just` recipes to configure, build, and test pflib away from the ZCU.
 ```
