@@ -1,6 +1,8 @@
 Firmware available on [Google Drive](https://drive.google.com/drive/u/0/folders/1idyBC5C-T-S8Z0fHYMGeBwHsVo6OhXoj) hosted by Jeremy.
 
 # Status Check
+
+## On ZCU
 You can make sure that the firmware compatible with the HGCROC is active by looking in `/opt/ldmx-firmware/`.
 For example
 ```sh
@@ -16,7 +18,25 @@ You can check the version of this firmware by inspecting the name of the install
 ldmxfw-hcal-zcu102-20250529_120007-10dbd92.noarch
 ```
 
+## On Bittware Host
+```
+cat /proc/datadev_N # N is index of Bittware you are talking to
+cat /proc/datadev_0 # eg
+```
+
 # Versions
+
+## Esa25EcalBittware
+For the Bittware card with focus on HcalBackplane or Ecal Single Module Motherboard (SMM).
+
+### Esa25EcalBittware-0xFFFFFFFF-20251115110324-jmmans-308059f0
+Update with for EcalSMM and prep for Fast Control and DAQ
+
+### Esa25EcalBittware-0xFFFFFFFF-20251117092124-jmmans-9f468f0b
+Original, able to do basic Slow Control motions with an HcalBackplane
+
+## dualtarget-zcu102
+This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal Single Module Motherboard (SMM).
 
 ### dualtarget-zcu102-20251111_151444-fc2ec52
 Another update to fix shifting the readout pointer now that the ECOND and
@@ -29,6 +49,9 @@ from the mounted ECOND.
 ### dualtarget-zcu102-20250916_140921-26bbd6c
 Original "dual target" firmware supporting access to the
 HGCROC via the Hcal backplane board and its lpGBTs.
+
+## hcal-zcu102
+For the ZCU and focused on fiberless connections where the HGCROC Board is connected directly to the ZCU.
 
 ### hcal-zcu102-20250529_120007-10dbd92
 Patched an issue with the data alignment causing nibbles of data to be shuffled within a word.
