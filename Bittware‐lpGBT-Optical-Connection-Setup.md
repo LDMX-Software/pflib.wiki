@@ -1,4 +1,6 @@
 Doing this in `pflpgbt`
+
+## Bad
 ```
  > OPTO
  > FULLSTATUS 
@@ -21,12 +23,57 @@ Optical rates:
   TX_CLK               : 297.149 MHz (0x488bd)
 ```
 
-`READY` is not `0x0001` yet, so need to keep trying things.
+## Good
+```
+ > OPTO
+ > FULLSTATUS 
+Polarity -- TX: 0  RX: 0
+Optical status:
+  BUFFBYPASS_DONE      : 0x0001
+  BUFFBYPASS_ERROR     : 0x0000
+  CDR_STABLE           : 0x0001
+  READY                : 0x0001
+  RX_RESETDONE         : 0x0001
+  TX_RESETDONE         : 0x0001
+Optical rates:
+  BX_CLK               : 37.143 MHz (0x9117)
+  LCLS2_CLK            : 185.718 MHz (0x2d576)
+  LINK_ERROR           : 0.000 MHz (0x0000)
+  LINK_WORD            : 0.000 MHz (0x0000)
+  REF_CLK              : 297.149 MHz (0x488bd)
+  RX-LINK              : 297.149 MHz (0x488bd)
+  S_AXI_ACLK           : 125.000 MHz (0x1e848)
+  TX_CLK               : 297.149 MHz (0x488bd)
+```
 
-`BUFFBYPASS_DONE` needs to be `0x0001`
+## Wrong Bittware (wrong Firmware)
+```
+ > FULLSTATUS 
+Polarity -- TX: 0  RX: 0
+Optical status:
+  BUFFBYPASS_DONE      : 0x0000
+  BUFFBYPASS_ERROR     : 0x0000
+  CDR_STABLE           : 0x0000
+  READY                : 0x0000
+  RX_RESETDONE         : 0x0000
+  TX_RESETDONE         : 0x0000
+Optical rates:
+  BX_CLK               : 0.000 MHz (0x0000)
+  LCLS2_CLK            : 0.000 MHz (0x0000)
+  LINK_ERROR           : 0.000 MHz (0x0000)
+  LINK_WORD            : 0.000 MHz (0x0000)
+  REF_CLK              : 0.000 MHz (0x0000)
+  RX-LINK              : 0.000 MHz (0x0000)
+  S_AXI_ACLK           : 0.000 MHz (0x0000)
+  TX_CLK               : 0.000 MHz (0x0000)
+```
+
+When `READY` is not `0x0001` yet, need to keep trying things.
+`BUFFBYPASS_DONE` needs to be `0x0001` as well.
 - disconnect/reconnect fiber
 - power cycle front-end (aka HcalBackplane board)
 - `OPTO.RESET`
+- `OPTO.LINK_TRICK`
 
 If see `READY` is `0x0001`, then attempt to read from the device.
 `I2C.SCAN` does a bunch of back-and-forth, so its a good test.
