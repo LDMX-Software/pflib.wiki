@@ -1,0 +1,101 @@
+Doing this in `pflpgbt`
+```
+ > OPTO
+ > FULLSTATUS 
+Polarity -- TX: 0  RX: 0
+Optical status:
+  BUFFBYPASS_DONE      : 0x0000
+  BUFFBYPASS_ERROR     : 0x0000
+  CDR_STABLE           : 0x0001
+  READY                : 0x0000
+  RX_RESETDONE         : 0x0001
+  TX_RESETDONE         : 0x0001
+Optical rates:
+  BX_CLK               : 37.143 MHz (0x9117)
+  LCLS2_CLK            : 185.718 MHz (0x2d576)
+  LINK_ERROR           : 0.000 MHz (0x0000)
+  LINK_WORD            : 0.000 MHz (0x0000)
+  REF_CLK              : 297.149 MHz (0x488bd)
+  RX-LINK              : 297.149 MHz (0x488bd)
+  S_AXI_ACLK           : 125.000 MHz (0x1e848)
+  TX_CLK               : 297.149 MHz (0x488bd)
+```
+
+`READY` is not `0x0001` yet, so need to keep trying things.
+
+`BUFFBYPASS_DONE` needs to be `0x0001`
+- disconnect/reconnect fiber
+- power cycle front-end (aka HcalBackplane board)
+- `OPTO.RESET`
+
+If see `READY` is `0x0001`, then attempt to read from the device.
+`I2C.SCAN` does a bunch of back-and-forth, so its a good test.
+If you see `--` and numbers instead of `??`, then it was able to do a scan.
+
+Applying `STANDARD_HCAL` (or `STANDARD_ECAL`) may take a few tries.
+For example,
+```
+# first try
+ > STANDARD_HCAL 
+Applied standard HCAL DAQ configuration
+[2025-11-20 09:27:54.188428] [0x00007f40b4e46740] [info]    [ICEC_Timeout] : Read register 0x54 timeout
+# chatted on slack for 30s
+# second try
+ > STANDARD_HCAL
+Applied standard HCAL DAQ configuration
+Applied standard HCAL TRIG configuration
+```
+
+And then I could launch `pftool` and talk to the ECON (shown by setting `RUNMODE`):
+```
+$ ./pftool ../config/pftool/hcal-backplante-bittware-slac-lab1.yaml
+... omitted because I forgot to copy it down ...
+ > ECON
+ > STATUS                                                                                                             
+             LOCKED: 0                                                                                                
+    CMD RX Inverted: 0                                                                                                
+         LOCK_COUNT: 0                                                                                                
+                BCR: 0                                                                                                
+                OCR: 0                                                                                                
+                L1A: 0                                                                                                
+                NZS: 0                                                                                                
+      CAL_PULSE_INT: 0                                                                                                
+      CAL_PULSE_EXT: 0                                                                                                
+                EBR: 0                                                                                                
+                ECR: 0                                                                                                
+   LINK_RESET_ROC_T: 0                                                                                                
+   LINK_RESET_ROC_D: 0                                                                                                
+  LINK_RESET_ECON_T: 0                                                                                                
+  LINK_RESET_ECON_D: 0                                                                                                
+         UNASSIGNED: 0                                                                                                
+           FC_ERROR: 0                                                                                                
+       PUSM Run Val: 0                                                                                                
+     PUSM State Val: 1                                                                                                
+           Run Mode: 0                                                                                                
+ Active ECON: 0 (econd)                                                                                               
+ > RUNMODE                                                                                                            
+Set ECON runbit:  (Y/N)  [Y]                                                                                          
+ Active ECON: 0 (econd)                                                                                               
+ > STATUS                                                                                                             
+             LOCKED: 1                                                                                                
+    CMD RX Inverted: 0                                                                                                
+         LOCK_COUNT: 1                                                                                                
+                BCR: 222                                                                                              
+                OCR: 0                                                                                                
+                L1A: 0                                                                                                
+                NZS: 0                                                                                                
+      CAL_PULSE_INT: 0                                                                                                
+      CAL_PULSE_EXT: 0                                                                                                
+                EBR: 0                                                                                                
+                ECR: 0                                                                                                
+   LINK_RESET_ROC_T: 0                                                                                                
+   LINK_RESET_ROC_D: 0                                                                                                
+  LINK_RESET_ECON_T: 0                                                                                                
+  LINK_RESET_ECON_D: 0                                                                                                
+         UNASSIGNED: 0                                                                                                
+           FC_ERROR: 0                                                                                                
+       PUSM Run Val: 1                                                                                                
+     PUSM State Val: 8
+           Run Mode: 0
+ Active ECON: 0 (econd)
+```
