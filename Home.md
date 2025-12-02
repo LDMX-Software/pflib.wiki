@@ -40,6 +40,9 @@ Hosted on FNAL Indico so will need to login to access, ask on #hcal-electronics 
 - CMake
 - readline
 - yaml-cpp
+- nlohmann-json
+- Boost (CRC, Python, UnitTest)
+- Rogue (optional - for when connecting via a Bittware)
 
 Specifically, pflib is mostly tested in the standardized image Jeremy has shared via Google Drive.
 
