@@ -33,8 +33,11 @@ Go to the alternate home and initialize the environment.
 ```
 cd /u1/${USER}
 source /u1/ldmx/miniforge3/etc/profile.d/conda.sh
-conda activate ldmx-env # may become ldmx-env-base for pflib developers soon
+conda activate ldmx-env
 ```
+
+> [!WARNING]
+> The `ldmx-env` may become `ldmx-env-base` for pflib developers soon.
 
 ### Configuring/Building/Running
 No `just` recipes written yet (although I'm open to them)
