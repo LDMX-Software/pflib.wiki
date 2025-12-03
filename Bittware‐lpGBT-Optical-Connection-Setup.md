@@ -1,4 +1,15 @@
-Doing this in `pflpgbt`
+- have done this in `pflpgbt`
+- included in `pftool` (and fixed) by https://github.com/LDMX-Software/pflib/pull/295
+
+To get the optical link to be `READY`, the general setup cycle is
+
+1. Power off front-end (or disconnect fiber)
+2. Run `OPTO.RESET`
+3. Check `OPTO.FULLSTATUS`
+  - should see `BUFFBYPASS_DONE` is `1`
+  - clocks look good except `LINK_ERROR` and `LINK_WORD` are both zero
+4. Re-power front-end (or re-connect fiber)
+5. Check `OPTO.FULLSTATUS` -> should see `READY` is `1` and `LINK_WORD` matching `BX_CLK` while `LINK_ERROR` is still zero
 
 ## Bad
 ```
@@ -39,7 +50,7 @@ Optical rates:
   BX_CLK               : 37.143 MHz (0x9117)
   LCLS2_CLK            : 185.718 MHz (0x2d576)
   LINK_ERROR           : 0.000 MHz (0x0000)
-  LINK_WORD            : 0.000 MHz (0x0000)
+  LINK_WORD            : 37.143 MHz (0x0000)
   REF_CLK              : 297.149 MHz (0x488bd)
   RX-LINK              : 297.149 MHz (0x488bd)
   S_AXI_ACLK           : 125.000 MHz (0x1e848)
