@@ -82,13 +82,6 @@ Optical rates:
   TX_CLK               : 0.000 MHz (0x0000)
 ```
 
-When `READY` is not `0x0001` yet, need to keep trying things.
-`BUFFBYPASS_DONE` needs to be `0x0001` as well.
-- disconnect/reconnect fiber
-- power cycle front-end (aka HcalBackplane board)
-- `OPTO.RESET`
-- `OPTO.LINK_TRICK`
-
 If see `READY` is `0x0001`, then attempt to read from the device.
 `I2C.SCAN` does a bunch of back-and-forth, so its a good test.
 If you see `--` and numbers instead of `??`, then it was able to do a scan.
