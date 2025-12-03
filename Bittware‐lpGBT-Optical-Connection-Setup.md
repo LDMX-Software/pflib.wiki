@@ -14,6 +14,9 @@ To get the optical link to be `READY`, the general setup cycle is
     - `LINK_WORD` matching `BX_CLK`
     - `LINK_ERROR` is still zero
 
+I (Tom) have only seen this fail when there was an actual hardware issue.
+For example, when I made the wrong wire connection and accidentally under-powered the lpGBT mezzanine on an Ecal motherboard (1.5V instead of the necessary 3.3V). If you are not seeing proper linking after following this procedure double check your cabling and hardware.
+
 ## Bad
 ```
  > OPTO
