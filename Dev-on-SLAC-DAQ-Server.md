@@ -4,7 +4,7 @@ The DAQ server is accessible at `srv-esa-nw01` from SLAC SDF.
 - SLAC SDF account with SSH access (you can `ssh s3dflogin.slac.stanford.edu`)
 - You need to be in the `ldmx` computing group. If `ldmx` is not listed in the output of `groups` when you SSH onto SLAC SDF. You need to ask around to find out how to get added to this group.
 
-## Only on first connection
+### Only on first connection
 The DAQ Server is *not* connected to the WAN (Wide Area Network - external internet).
 You can put the following in my `~/.ssh/config` file so that you can access GitHub from the DAQ server.
 ```
