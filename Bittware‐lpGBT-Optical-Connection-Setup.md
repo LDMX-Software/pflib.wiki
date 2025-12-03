@@ -1,4 +1,4 @@
-- have done this in `pflpgbt`
+- have done this in `pflpgbt` often
 - included in `pftool` (and fixed) by https://github.com/LDMX-Software/pflib/pull/295
 
 To get the optical link to be `READY`, the general setup cycle is
@@ -6,10 +6,13 @@ To get the optical link to be `READY`, the general setup cycle is
 1. Power off front-end (or disconnect fiber)
 2. Run `OPTO.RESET`
 3. Check `OPTO.FULLSTATUS`
-  - should see `BUFFBYPASS_DONE` is `1`
-  - clocks look good except `LINK_ERROR` and `LINK_WORD` are both zero
+    - should see `BUFFBYPASS_DONE` is `1`
+    - clocks look good except `LINK_ERROR` and `LINK_WORD` are both zero
 4. Re-power front-end (or re-connect fiber)
-5. Check `OPTO.FULLSTATUS` -> should see `READY` is `1` and `LINK_WORD` matching `BX_CLK` while `LINK_ERROR` is still zero
+5. Check `OPTO.FULLSTATUS`
+    - should see `READY` is `1`
+    - `LINK_WORD` matching `BX_CLK`
+    - `LINK_ERROR` is still zero
 
 ## Bad
 ```
