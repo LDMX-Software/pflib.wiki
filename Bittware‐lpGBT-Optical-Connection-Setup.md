@@ -190,7 +190,9 @@ TASKS.ALIGN_ECON_LPGBT (econ 0, do bit alignment Y, Invert Y
 this is good:
 ```
  Group 0, Channel 0 BER = 0.000000 (0 errors in 262144 bits)
+```
 then:
+```
 Idle pattern [0x1277cc] 
  Found alignment at 0
 ```
