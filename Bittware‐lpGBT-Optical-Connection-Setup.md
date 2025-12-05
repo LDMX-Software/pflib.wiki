@@ -218,10 +218,10 @@ This contains a few more tweaks that squash some potentially-scary bugs.
 `DAQ.FORMAT`
 Toggle enable:
 - `DAQ.ENABLE` (disable so we can re-enable)
-- `DAQ.ENABLE` (re-enable to input parameters)
+- `DAQ.ENABLE` (re-enable to input parameters - both yes for getting data from Rogue GUI, both no for doing pftool DAQ.PEDESTAL runs)
   - Enable external/central L1A?  (Y/N)  [N] y
   - AXIS? [N] Y
-`DAQ.STATUS` should show enabled
+- `DAQ.STATUS` should show enabled
 - Now:
 ```
  > status
