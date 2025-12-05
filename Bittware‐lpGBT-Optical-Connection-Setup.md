@@ -198,15 +198,30 @@ then:
 Idle pattern [0x1277cc] 
  Found alignment at 0
 ```
-- DAQ:
+
+The following depends on your firmware version.
+I am operating with the firmware version at UMN:
 ```
-DAQ.STATUS (should see ECON0.QUICKSPY: 0x1277CC00)
-DAQ.FORMAT
+PCIe[BUS:NUM:SLOT.FUNC] : 0000:01:00.0
+---------- Firmware Axi Version -----------
+     Firmware Version : 0xffffffff
+           ScratchPad : 0x0
+        Up Time Count : 14409
+             Git Hash : a81c1dd073104e5bffc79b02178ab7b8019f5f80
+            DNA Value : 0x0000000040020000016a6466257142c5
+         Build String : Esa25EcalBittware: Vivado v2024.1, ldmxlab-Precision-3660 (Ubuntu 22.04.5 LTS), Built Fri Dec  5 11:36:01 AM CST 2025 by jmmans
+```
+This contains a few more tweaks that squash some potentially-scary bugs.
+
+### DAQ
+`DAQ.STATUS` (should see ECON0.QUICKSPY: 0x1277CC00)
+`DAQ.FORMAT`
 Toggle enable:
-- DAQ.ENABLE 
-- DAQ.ENABLE, Enable external/central L1A?  (Y/N)  [N] y
-DAQ.STATUS should show enabled
-```
+- `DAQ.ENABLE` (disable so we can re-enable)
+- `DAQ.ENABLE` (re-enable to input parameters)
+  - Enable external/central L1A?  (Y/N)  [N] y
+  - AXIS? [N] Y
+`DAQ.STATUS` should show enabled
 - Now:
 ```
  > status
@@ -233,9 +248,13 @@ DAQ.STATUS should show enabled
    ECON0.STATE: 0x1
 ```
 If you do STATUS again, the idle count (ECON0.COUNT_IDLES) should change
-- Try doing a single L1A:
+
+Go into `EXPERT.FAST_CONTROL`
+- `CONFIG` to set number of samples.
+- `SW_L1A`
+  - check `EXPERT.FAST_CONTROL.STATUS` to see `INT_ROR` and `L1A` increase
+  - check `DAQ.STATUS` to see `ECON0.COUNT_TLAST` and `Event occupancy` increase e.g.
 ```
- > sw_l1a
  > status
           Enabled: true
           ECON ID: 0
@@ -261,65 +280,59 @@ If you do STATUS again, the idle count (ECON0.COUNT_IDLES) should change
 ```
 now you should see words increase -> ECON counts words, AXIS counts words (0x50 is the length of the packet)
 
-This is where we stop:
-```
- > pedestal
-Run number?  [0] 
-How many events?  [100] 1
-Readout rate? (Hz)  [100] 
-Filename (no extension):  [pedestal_20251204_194827] 
-Should we decode the packet into CSV? (Y/N)  [Y] n
-(2025-12-04 19:48:30) [menu] error: [NoImpl] : HcalBackplaneBWTarget::read_event not implemented
-```
-and..:
-```
- > config
- Contributor id for data:  [20] 
- ECON ID:  [0] 
- Samples/ROR:  [1] 
- Sample of interest:  [0] 
- > status
-          Enabled: true
-          ECON ID: 0
-  Samples per RoR: 1
-              SoI: 0
-  Event Occupancy: 4
+With `pflib v3.9.0-rc3-11-g2537d8f`, we can then do internal pedestals with `DAQ.PEDESTAL` (live decoding is **not** working, so do not decode the file). You need to go to `DAQ.ENABLE` and switch external and AXIS to no to do internal pedestals. External pedestals leave them both as yes.
 
-   AXIS.COUNT_TLAST: 0x4
-   AXIS.COUNT_TREADY: 0x9268A65A
-   AXIS.COUNT_TREADY_!TVALID: 0x0
-   AXIS.COUNT_TVALID: 0x14C
-   AXIS.COUNT_TVALID_!TREADY: 0x0
-   AXIS.COUNT_WORDS: 0x14C
-   ECON0.COUNT_IDLES: 0x3822C5B6
-   ECON0.COUNT_IO_ADV: 0x0
-   ECON0.COUNT_NONIDLES: 0x144
-   ECON0.COUNT_STARTS: 0x4
-   ECON0.COUNT_STOPS: 0x4
-   ECON0.COUNT_TLAST: 0x4
-   ECON0.COUNT_WORDS: 0x144
-   ECON0.QUICKSPY: 0x1277CC08
-   ECON0.STATE: 0x1
- > STATUS
-          Enabled: true
-          ECON ID: 0
-  Samples per RoR: 1
-              SoI: 0
-  Event Occupancy: 4
+For external pedestals, these are the motions I remember.
+```
+# needs to be run from this directory
+cd ldmx-firmware/software/scripts
+# I am reading out an HcalBackplane but I use the EcalSubsystem to do it
+# I don't know if that can be remedied
+# `--solo` is to specify to use /dev/datadev_0 like at UMN/UVA test stands
+python3 Esa25Gui.py --no-tracker --no-ts --no-tdaq --no-hcal --no-generic --solo
+```
+In the GUI
+- "Read" in the "FcReceiver" row, make sure "LinkUp" is True and "LinkNum" is 80
+- "FcMini" -> "enable" and "FcMiniEnable" both True
+- "SyntheticTrigger" -> "enable" is True and "EnableRoR" is False
+- Run Control -> click "Exec" for "NextRcState" six times (Connect -> Configure -> RorLatency -> TriggerAlign -> PreStart -> OpenFile) which should all succeed
+- "SyntheticTrigger" -> click "Exec" next to "UsrRoR"
+  - should see an `EventHeader` output in the terminal you launched the GUI from
+- click as many "UsrRoR" as you want
+- exit GUI
 
-   AXIS.COUNT_TLAST: 0x4
-   AXIS.COUNT_TREADY: 0x207BE789
-   AXIS.COUNT_TREADY_!TVALID: 0x0
-   AXIS.COUNT_TVALID: 0x14C
-   AXIS.COUNT_TVALID_!TREADY: 0x0
-   AXIS.COUNT_WORDS: 0x14C
-   ECON0.COUNT_IDLES: 0x4D486745
-   ECON0.COUNT_IO_ADV: 0x0
-   ECON0.COUNT_NONIDLES: 0x144
-   ECON0.COUNT_STARTS: 0x4
-   ECON0.COUNT_STOPS: 0x4
-   ECON0.COUNT_TLAST: 0x4
-   ECON0.COUNT_WORDS: 0x144
-   ECON0.QUICKSPY: 0x1277CC08
-   ECON0.STATE: 0x1
+> [!NOTE]
+> There was a pile of `DAQ.RESET`, `FAST_CONTROL` clears/resets, and other stuff mixed up in here.
+> This is what I remember and I hope we can clarify the procedure and put more of it into code as we develop.
+
+I've been using the following Python file to skip past the config channel chunks.
+It requires Rogue and pflib, run like:
+```
+PYTHONPATH=${PYTHONPATH}:/path/to/pflib/build python3 read.py file.dat
+```
+
+```python
+import pyrogue.utilities.fileio
+import sys
+import numpy as np
+import pypflib
+print(pypflib.version.git_describe())
+pypflib.logging.open(True)
+#pypflib.logging.set(pypflib.logging.level.trace)
+
+ep = pypflib.packing.ECONDEventPacket(1)
+
+with pyrogue.utilities.fileio.FileReader(files=sys.argv[1], configChan = 255) as fd:
+    for header, data in fd.records():
+        if data[-1] == 0x0a:
+            # fucking magic byte signaling config packet
+            continue
+
+        v = pypflib.packing.WordVector()
+        words = data.view('uint32')
+        v.extend(words[5:-2].tolist())
+        ep.from_word_vector(v)
+        print(ep.channel(0,10).adc)
+
+pypflib.logging.close()
 ```
