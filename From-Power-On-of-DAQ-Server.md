@@ -1,0 +1,56 @@
+Running notes on what needs to happen to go from power-on to collecting data.
+
+---
+
+# Establish Slow Control
+
+## Update Firmware?
+Changing firmware puts you here as if the DAQ Server just powered on.
+
+## Make Sure Clocks are Correct
+The Ecal/Hcal Firmware for the Bittware needs to be connected to the Fast Control block so that its BX_CLK doesn't walk around.
+The `OPTO.FULLSTATUS` output (in `pftool` or `pflpgbt`) should show
+```
+  BX_CLK               : 37.143 MHz (0x9117)               
+```
+This number is very stable and so if its different in any of the leading three digits something is wrong.
+You can connect the Ecal/Hcal Firmware with the FC block by running `gui-less-pedestals.py` from `ldmx-firmware` (currently on `umn_dev` branch in `software/scripts`).
+
+<details>
+  <summary>Details on What gui-less-pedestals.py Does</summary>
+
+This file just uses the rogue device tree to enable the correct parameters and then
+attempts to collect a single event of pedestals. This output event at this stage will be junk,
+but the parameters being set will be stored on the Bittware and we are all good.
+
+Maybe in the future we can move this setting of the parameters into pflib/pftool somehow.
+
+</details>
+
+Once the clocks are all set, you can move on to optical link setup.
+
+## Optical Link Set Up
+See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup) for the details, but in short:
+
+
+1. Power off front-end (or disconnect fiber)
+2. Run `OPTO.RESET`
+3. Check `OPTO.FULLSTATUS`
+    - should see `BUFFBYPASS_DONE` is `1`
+    - clocks look good except `LINK_ERROR` and `LINK_WORD` are both zero
+4. Re-power front-end (or re-connect fiber)
+5. Check `OPTO.FULLSTATUS`
+    - should see `READY` is `1`
+    - `LINK_WORD` matching `BX_CLK`
+    - `LINK_ERROR` is still zero
+
+## Configure lpGBTs
+This is done in `pftool` when the HcalBackplane or EcalSMM target is being constructed; however, as previously observe, it may fail. If you see the "failure to apply configuration" warning when opening `pftool`, go into `OPTO` and double check that `FULLSTATUS` looks good. If it does, just close and re-open `pftool` once or twice more.
+
+## Test Talk to Boards
+In `pftool`, `ECON.STATUS` does many I2C transactions showing that slow control with the ECON is functional. You can do `ROC.PAGE` to look at parameters of the ROC and `ROC.RUNMODE` to test if you can set parameters.
+
+# Configuring to Prep for DAQ
+DAQ preparation requires slow control access to both the ECON and ROC.
+
+Current Notes: https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup#configuring-the-frontend
