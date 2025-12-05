@@ -17,7 +17,8 @@ To get the optical link to be `READY`, the general setup cycle is
 I (Tom) have only seen this fail when there was an actual hardware issue.
 For example, when I made the wrong wire connection and accidentally under-powered the lpGBT mezzanine on an Ecal motherboard (1.5V instead of the necessary 3.3V). If you are not seeing proper linking after following this procedure double check your cabling and hardware.
 
-## Bad
+## `OPTO.FULLSTATUS` Output
+### Bad
 ```
  > OPTO
  > FULLSTATUS 
@@ -40,7 +41,7 @@ Optical rates:
   TX_CLK               : 297.149 MHz (0x488bd)
 ```
 
-## Good
+### Good
 ```
  > OPTO
  > FULLSTATUS 
@@ -63,7 +64,7 @@ Optical rates:
   TX_CLK               : 297.149 MHz (0x488bd)
 ```
 
-## Wrong Bittware (wrong Firmware)
+### Wrong Bittware (wrong Firmware)
 ```
  > FULLSTATUS 
 Polarity -- TX: 0  RX: 0
@@ -85,6 +86,7 @@ Optical rates:
   TX_CLK               : 0.000 MHz (0x0000)
 ```
 
+## After `READY 1`
 If see `READY` is `0x0001`, then attempt to read from the device.
 `I2C.SCAN` does a bunch of back-and-forth, so its a good test.
 If you see `--` and numbers instead of `??`, then it was able to do a scan.
