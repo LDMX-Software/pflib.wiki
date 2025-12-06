@@ -26,3 +26,17 @@ To enable output:
 To disable output:
 `python /u1/ewallin/HCalPSControl/ps_control.py -serial 0000:00:14.0 -vid_pid 067b:2303 --output False`
 
+# ECal
+The ECal power is supplied by an MPOD Crate similar to the Tracker.
+Similar to HCal, we have developed a Python script that can be run to control the MPOD power.
+[tomeichlersmith/mpod_control](https://github.com/tomeichlersmith/mpod_control/)
+
+Use like:
+```
+# see current configuration and "measurement" of output voltage/current
+python3 mpod_control.py status lv-ecal.json 
+# turn ecal on
+python3 mpod_control.py enable lv-ecal.json
+# turn ecal off
+python3 mpod_control.py disable lv-ecal.json
+```
