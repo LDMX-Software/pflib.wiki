@@ -34,12 +34,12 @@ See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2
 
 
 1. Power off front-end (or disconnect fiber)
-2. Run `OPTO.RESET`
-3. Check `OPTO.FULLSTATUS`
+2. Run `OPTO.RESET` (on **all** links -- Hcal only has one link, but Ecal has three)
+3. Check `OPTO.FULLSTATUS` (on **all** links -- Hcal only has one link, but Ecal has three)
     - should see `BUFFBYPASS_DONE` is `1`
     - clocks look good except `LINK_ERROR` and `LINK_WORD` are both zero
 4. Re-power front-end (or re-connect fiber)
-5. Check `OPTO.FULLSTATUS`
+5. Check `OPTO.FULLSTATUS` (on **all** links -- Hcal only has one link, but Ecal has three)
     - should see `READY` is `1`
     - `LINK_WORD` matching `BX_CLK`
     - `LINK_ERROR` is still zero
