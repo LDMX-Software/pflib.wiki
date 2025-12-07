@@ -100,7 +100,73 @@ This is done in `pftool` when the HcalBackplane or EcalSMM target is being const
 ## Test Talk to Boards
 In `pftool`, `ECON.STATUS` does many I2C transactions showing that slow control with the ECON is functional. You can do `ROC.PAGE` to look at parameters of the ROC and `ROC.RUNMODE` to test if you can set parameters.
 
-# Configuring to Prep for DAQ
-DAQ preparation requires slow control access to both the ECON and ROC.
+## Align Different Chips
+- put `ECON` and `ROC` that you want to align into run mode
+- load an `econd_init` file onto the `ECON`
+  - **Note**: The init file you `LOAD` needs to have the channels that correspond to the ROC that is plugged in enabled in two places `ERX.N_ENABLE` and `ROCDAQCTRL.GLOBAL_ACTIVE_ERXS` (bit mask of enabled channels) as well as some other parameters that are in the `config/econ` examples.
+- `TASKS.PHASE_WORD_ALIGN` with chosen ROC, ECON, and the ROC's Channels on the ECON
+  - This aligns the ROC and the ECON
+  - should see `Successful header match in Snapshot:`
+- `TASKS.ALIGN_ECON_LPGBT` with chosen ECON
+  - This aligns the ECON and the lpGBT and assumes the init file you loaded earlier sets `FORMATTERBUFFER.GLOBAL_IDLE_PATTERN = 0x1277cc`
+  - Should do bit alignment (see `LOCKED`) and then see `Found alignment at N`
 
-Current Notes: https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup#configuring-the-frontend
+Notes with Example Printouts: https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup#configuring-the-frontend
+
+# Configuring to Prep for DAQ
+DAQ preparation requires slow control access to both the ECON and ROC, and the different chips on the boards to be well aligned so we can capture the data be read out.
+
+- `DAQ.SETUP.STATUS`
+  - should see `ECON0.QUICKSPY` is equal to the idle word shifted by a byte
+- `DAQ.SETUP.FORMAT`
+  - make sure that pftool uses the ECOND format
+- `DAQ.SETUP.CONFIG`
+  - set number of samples per ROR
+  - **Note:** capturing data without AXIS seems to be limited to one sample per ROR. This is fine since real DAQ is going to use AXIS and non-AXIS readout is for pftool-tasks which can (for now) be single-sample
+
+## Internal ROR and pftool pedestals
+- `DAQ.SETUP.ENABLE`
+  - if no prompts, then it was just disabling the DAQ, rerun
+  - `Enable external/central L1A?` No -- we are going to do internal L1A for pftool pedestals
+  - `Enable readout to AXIS?` No -- we are going to do internal readout
+- `DAQ.PEDESTAL`
+  - `Run number?` not persisted so doesn't matter
+  - `How many events?` choose number of RoRs to send
+  - `Readout rate? (Hz)` 100 seems like its working
+  - `Filename` choose output file
+  - `Should we decode?` No -- live decoding is not operational as of 12/07/2025 https://github.com/LDMX-Software/pflib/pull/306
+
+## External ROR and Rogue GUI Pedestals
+- `DAQ.SETUP.ENABLE`
+  - if no prompts, then it was just disabling the DAQ, rerun
+  - `Enable external/central L1A?` Yes -- we are going to do receive L1As from Run Control
+  - `Enable readout to AXIS?` Yes -- we are going to do send data to Rogue via AXIS
+
+```
+# re-connect to SLAC DAQ server with X11 forwarding (-XY option)
+# needs to be run from this directory
+cd ldmx-firmware/software/scripts
+# `--solo` is to specify to use /dev/datadev_0 like at UMN/UVA test stands
+# here at SLAC DAQ server, I do not use `--solo`
+python3 Esa25Gui.py --no-tracker --no-ts --no-tdaq --no-hcal --no-generic
+```
+
+### In GUI
+Under HcalSubsystem->Bittware
+- FcReceiver "Read" (far right)
+  - updates FcReceiver->LinkUp and FcReceiver->LinkNum (should be True and 80) by reading them from the Bittware
+- FcReceiver->FcMini->enable True
+- FcReceiver->FcMini->FcMiniEnable True
+- FcReceiver->FcMini->SyntheticTrigger->enable True
+  - allow for us to send synthetic triggers
+- FcReceiver->FcMini->SyntheticTrigger->EnableRoR False
+  - This seems to send triggers at a set frequency following the other SyntheticTrigger paramters. I have no idea how this works, so I'm just using the UsrRoR.
+
+Under RunControl
+- "Exec" next to "NextRcState" seven times
+  - cycles through Connect -> Configure -> TriggerAlign -> RorLatency -> PreStart -> OpenFile -> Go
+  - all of these should succeed
+  - this auto-names the output file to `/u1/ldmx/data/esa25/Run_NNN_date_time.dat` which I don't know how to change but we should probably change when doing these Ecal-only or Hcal-only runs
+- FcReceiver->FcMini->Synthetictrigger->UsrRoR Exec
+  - should send exactly one ROR
+  - as of 0900 CDT 12/07/2025, not seeing data output, expecting misconfiguration
