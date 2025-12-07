@@ -73,6 +73,27 @@ See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2
     - `LINK_WORD` matching `BX_CLK`
     - `LINK_ERROR` is still zero
 
+### A Good OPTO.FULLSTATUS
+```
+Polarity -- TX: 0  RX: 0
+Optical status:
+  BUFFBYPASS_DONE      : 0x0001 # should be 1, if not need a RESET with frontend off
+  BUFFBYPASS_ERROR     : 0x0000 # should be 0, if not need a RESET with frontend off
+  CDR_STABLE           : 0x0001
+  READY                : 0x0001 # should be 1, if not frontend needs to be powered on
+  RX_RESETDONE         : 0x0001
+  TX_RESETDONE         : 0x0001
+Optical rates:
+  BX_CLK               : 37.143 MHz (0x9117)   # also very stable, go back to "FcMini" settings if bad
+  LCLS2_CLK            : 185.718 MHz (0x2d576) # very stable, should be this number
+  LINK_ERROR           : 0.000 MHz (0x0000)    # should be zero, if not maybe misconnected
+  LINK_WORD            : 37.143 MHz (0x9117)   # should be BX_CLK
+  REF_CLK              : 297.149 MHz (0x488bd)
+  RX-LINK              : 297.149 MHz (0x488bd)
+  S_AXI_ACLK           : 125.000 MHz (0x1e848)
+  TX_CLK               : 297.149 MHz (0x488bd)
+```
+
 ## Configure lpGBTs
 This is done in `pftool` when the HcalBackplane or EcalSMM target is being constructed; however, as previously observe, it may fail. If you see the "failure to apply configuration" warning when opening `pftool`, go into `OPTO` and double check that `FULLSTATUS` looks good. If it does, just close and re-open `pftool` once or twice more.
 
