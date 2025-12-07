@@ -169,4 +169,4 @@ Under RunControl
   - this auto-names the output file to `/u1/ldmx/data/esa25/Run_NNN_date_time.dat` which I don't know how to change but we should probably change when doing these Ecal-only or Hcal-only runs
 - FcReceiver->FcMini->Synthetictrigger->UsrRoR Exec
   - should send exactly one ROR
-  - as of 0900 CDT 12/07/2025, not seeing data output, expecting misconfiguration
+  - as of 0900 CDT 12/07/2025, not seeing data output, expecting misconfiguration since I could see a `EXT_ROR_UNMASKED` increment when sending the `UsrRoR`
