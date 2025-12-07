@@ -6,6 +6,28 @@ Running notes on what needs to happen to go from power-on to collecting data.
 
 ## Update Firmware?
 Changing firmware puts you here as if the DAQ Server just powered on.
+Current firmware (12/07/2025):
+```
+eichl008@rdsrv436:/u1/eichl008/mpod_control$ cat /proc/datadev_2
+PCIe[BUS:NUM:SLOT.FUNC] : 0000:46:00.0
+---------- Firmware Axi Version -----------
+     Firmware Version : 0xffffffff
+           ScratchPad : 0x0
+        Up Time Count : 82579
+             Git Hash : a81c1dd073104e5bffc79b02178ab7b8019f5f80
+            DNA Value : 0x00000000400200000170e6432cf0c105
+         Build String : Esa25EcalBittware: Vivado v2024.1, ldmxlab-Precision-3660 (Ubuntu 22.04.5 LTS), Built Fri Dec  5 11:36:01 AM CST 2025 by jmmans
+```
+(same output for `datadev_1`)
+
+<details>
+<summary>If `cat /proc/datadev_*` fails...</summary>
+Then the driver is not loaded.
+```
+cd /u1/aes-stream-driver/datadev/driver
+sudo ./load
+```
+</summary>
 
 ## Make Sure Clocks are Correct
 The Ecal/Hcal Firmware for the Bittware needs to be connected to the Fast Control block so that its BX_CLK doesn't walk around.
