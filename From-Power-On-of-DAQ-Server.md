@@ -27,7 +27,7 @@ Then the driver is not loaded.
 cd /u1/aes-stream-driver/datadev/driver
 sudo ./load
 ```
-</summary>
+</details>
 
 ## Make Sure Clocks are Correct
 The Ecal/Hcal Firmware for the Bittware needs to be connected to the Fast Control block so that its BX_CLK doesn't walk around.
