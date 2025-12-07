@@ -47,6 +47,13 @@ but the parameters being set will be stored on the Bittware and we are all good.
 
 Maybe in the future we can move this setting of the parameters into pflib/pftool somehow.
 
+```
+# subsystem is either root.EcalSubsystem or root.HcalSubsystem
+subsystem.Bittware.FcReceiver.FcMini.enable.set(True)
+subsystem.Bittware.FcReceiver.FcMini.FcMiniEnable.set(True)
+subsystem.Bittware.FcReceiver.FcMini.FcTxLogic.FcState.setDisp('IDLE')
+```
+
 </details>
 
 Once the clocks are all set, you can move on to optical link setup.
