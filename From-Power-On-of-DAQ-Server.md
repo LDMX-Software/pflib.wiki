@@ -142,6 +142,16 @@ DAQ preparation requires slow control access to both the ECON and ROC, and the d
   - `Enable external/central L1A?` Yes -- we are going to do receive L1As from Run Control
   - `Enable readout to AXIS?` Yes -- we are going to do send data to Rogue via AXIS
 
+### Outside GUI
+You still need to "take" the system (I think) in order to avoid conflicting with others using the Fast Control hub, but the `gui-less-pedestals.py` script in slaclab/ldmx-firmware is an example of how to go through the run control motions without having to wait for the X server transactions.
+```
+cd ldmx-firmware/software/scripts
+python gui-less-pedestals.py hcal
+```
+- You can also use the `--solo` argument if you are at a test stand.
+- Open to updates to this script for more pedestals, but its main purpose to to confirm that DAQ is succeeding via AXIS
+
+### In GUI
 ```
 # re-connect to SLAC DAQ server with X11 forwarding (-XY option)
 # needs to be run from this directory
@@ -151,7 +161,6 @@ cd ldmx-firmware/software/scripts
 python3 Esa25Gui.py --no-tracker --no-ts --no-tdaq --no-hcal --no-generic
 ```
 
-### In GUI
 Under HcalSubsystem->Bittware
 - FcReceiver "Read" (far right)
   - updates FcReceiver->LinkUp and FcReceiver->LinkNum (should be True and 80) by reading them from the Bittware
