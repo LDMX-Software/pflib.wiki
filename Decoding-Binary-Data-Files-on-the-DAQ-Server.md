@@ -19,11 +19,9 @@ PYTHONPATH=${PWD}/build ./app/rogue-decoder.py
 (I'm open to ideas on how to simplify this.)
 
 ## ldmx-env
-These executables are installed and so should be available in your PATH already.
-```
-econd-decoder -h
-```
-or 
+The Rogue decoding is installed
 ```
 rogue-decoder.py -h
 ```
+
+The `econd-decoder` is not being installed https://github.com/LDMX-Software/pflib/issues/319 and so requires a build of pflib.
