@@ -18,10 +18,19 @@ PYTHONPATH=${PWD}/build ./app/rogue-decoder.py
 ```
 (I'm open to ideas on how to simplify this.)
 
+Just extracting the raw words without attempting to decode.
+This can maybe help if there are a lot of warnings from the decoding and you want to make
+sure its not the decoding's fault.
+```
+./app/rogue-extract.py
+```
+
 ## ldmx-env
 The Rogue decoding is installed
 ```
 rogue-decoder.py -h
 ```
-
-The `econd-decoder` is not being installed https://github.com/LDMX-Software/pflib/issues/319 and so requires a build of pflib.
+or
+```
+econd-decoder -h
+```
