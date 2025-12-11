@@ -101,10 +101,11 @@ This is done in `pftool` when the HcalBackplane or EcalSMM target is being const
 In `pftool`, `ECON.STATUS` does many I2C transactions showing that slow control with the ECON is functional. You can do `ROC.PAGE` to look at parameters of the ROC and `ROC.RUNMODE` to test if you can set parameters.
 
 ## Align Different Chips
+- make a hard reset on the `ECON`
 - put `ECON` and `ROC` that you want to align into run mode
 - load an `econd_init` file onto the `ECON`
   - **Note**: The init file you `LOAD` needs to have the channels that correspond to the ROC that is plugged in enabled in two places `ERX.N_ENABLE` and `ROCDAQCTRL.GLOBAL_ACTIVE_ERXS` (bit mask of enabled channels) as well as some other parameters that are in the `config/econ` examples.
-- `TASKS.PHASE_WORD_ALIGN` with chosen ROC, ECON, and the ROC's Channels on the ECON
+- `TASKS.PHASE_WORD_ALIGN` with chosen ROC, ECON
   - This aligns the ROC and the ECON
   - should see `Successful header match in Snapshot:`
 - `TASKS.ALIGN_ECON_LPGBT` with chosen ECON
