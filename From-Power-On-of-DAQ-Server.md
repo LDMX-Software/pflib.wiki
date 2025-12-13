@@ -22,11 +22,13 @@ PCIe[BUS:NUM:SLOT.FUNC] : 0000:46:00.0
 
 <details>
 <summary>If `cat /proc/datadev_*` fails...</summary>
+
 Then the driver is not loaded.
 ```
 cd /u1/aes-stream-driver/datadev/driver
 sudo ./load
 ```
+
 </details>
 
 ## Make Sure Clocks are Correct
