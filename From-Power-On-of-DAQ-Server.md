@@ -182,3 +182,6 @@ Under RunControl
 - FcReceiver->FcMini->Synthetictrigger->UsrRoR Exec
   - should send exactly one ROR
   - as of 0900 CDT 12/07/2025, not seeing data output, expecting misconfiguration since I could see a `EXT_ROR_UNMASKED` increment when sending the `UsrRoR`
+
+### With Other Subsystems
+- FcReceiver->FcMini->FcMiniEnable False
