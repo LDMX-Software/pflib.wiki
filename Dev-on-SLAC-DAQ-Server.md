@@ -17,9 +17,6 @@ Test that this functions by trying to SSH to github from the DAQ server.
 ssh -T git@github.com
 ```
 
-> [!NOTE]
-> We're probably going to need to do something similar if we want to get `conda` builds functional again.
-
 Create an alternate "home" only on the SLAC DAQ server for all the stuff that is DAQ related.
 ```
 cd /u1
@@ -33,17 +30,18 @@ Go to the alternate home and initialize the environment.
 ```
 cd /u1/${USER}
 source /u1/ldmx/miniforge3/etc/profile.d/conda.sh
-conda activate ldmx-env
+conda activate ldmx-env-base
 ```
 
-> [!WARNING]
-> The `ldmx-env` may become `ldmx-env-base` for pflib developers soon.
+> [!NOTE]
+> The `ldmx-env-base` environment has everything you need to develop pflib.
+> The `ldmx-env` environment has all this stuff and a fixed version of pflib for RunControl to access.
+> (Although, we aren't trying to use pflib from RunControl at the moment.)
 
 ### Configuring/Building/Running
-No `just` recipes written yet (although I'm open to them)
 ```
 cd /u1/${USER}/pflib
-cmake -B build -S .
-cmake --build build
+cmake -B build -S . # or `just configure`
+cmake --build build # or `just build`
 ./build/pftool config/pftool/hcal-backplane-esa.yaml # or ecal-smm-esa-lN.yml for ecal layers
 ```
