@@ -40,6 +40,9 @@ The `OPTO.FULLSTATUS` output (in `pftool` or `pflpgbt`) should show
 This number is very stable and so if its different in any of the leading three digits something is wrong.
 You can connect the Ecal/Hcal Firmware with the FC block by running `gui-less-pedestals.py` from `ldmx-firmware` (currently on `umn_dev` branch in `software/scripts`).
 
+> [!WARNING]
+> We've seen ICEC failures even when `BX_CLK` is correct that are only resolved by updating the `FcMini` configuration like how the `gui-less-pedestals.py` script does it, so it may be worth it to just run it after a new firmware no matter what.
+
 <details>
   <summary>Details on What gui-less-pedestals.py Does</summary>
 
