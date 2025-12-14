@@ -5,6 +5,11 @@ Running notes on what needs to happen to go from power-on to collecting data.
 # Establish Slow Control
 
 ## Update Firmware?
+```
+conda activate ldmx-env
+sudo $(which python) /u1/eichl008/ldmx-firmware/firmware/submodules/axi-pcie-core/scripts/updatePcieFpga --dev /dev/datadev_1 --path /u1/eichl008/ecal-hcal-firmware/
+```
+
 Changing firmware puts you here as if the DAQ Server just powered on.
 Current firmware (12/07/2025):
 ```
