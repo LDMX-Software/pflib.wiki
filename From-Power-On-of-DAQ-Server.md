@@ -131,9 +131,11 @@ DAQ preparation requires slow control access to both the ECON and ROC, and the d
   - should see `ECON0.QUICKSPY` is equal to the idle word shifted by a byte
 - `DAQ.SETUP.FORMAT`
   - make sure that pftool uses the ECOND format
+- `DAQ.SETUP.STANDARD`
+  - ensure additional configuration is done
+  - right now, it just ensures the ECOND format but we should put more stuff in here
 - `DAQ.SETUP.CONFIG`
   - set number of samples per ROR
-  - **Note:** capturing data without AXIS seems to be limited to one sample per ROR. This is fine since real DAQ is going to use AXIS and non-AXIS readout is for pftool-tasks which can (for now) be single-sample
 
 ## Internal ROR and pftool pedestals
 - `DAQ.SETUP.ENABLE`
