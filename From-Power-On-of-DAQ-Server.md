@@ -149,6 +149,13 @@ DAQ preparation requires slow control access to both the ECON and ROC, and the d
   - `Filename` choose output file
   - `Should we decode?` No -- live decoding is not operational as of 12/07/2025 https://github.com/LDMX-Software/pflib/pull/306
 
+### Internal ROR Debug
+The internal pedestal collection is equivalent to running the following commands in the `DAQ.DEBUG` menu.
+- `SW_L1A`
+- `ADV` + `ESPY 0` number of times equal to the number of samples per ROR
+
+These commands can therefore walk through the internal pedestal collection while viewing `DAQ.DEBUG.STATUS` and `EXPERT.FAST_CONTROL.STATUS` to make sure the appropriate counters are incrementing.
+
 ## External ROR and Rogue GUI Pedestals
 - `DAQ.SETUP.ENABLE`
   - if no prompts, then it was just disabling the DAQ, rerun
