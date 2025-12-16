@@ -92,4 +92,12 @@ When asked whether or not to save the settings to the ROC, chose YES.
 
 ## TOT alignment
 
+```
+TASKS.TOT_SCAN
+```
+
+When asked whether or not to save the settings to the ROC, chose YES.
+
+Will set a link-wise parameter `TOT_VREF` first, making sure that the voltage threshold is above a target threshold. The target threshold corresponds to some chosen ADC value that we can hardcode in the script. Next we set the channel-wise parameter `TRIM_TOT`, which trims the threshold **down** for each channel. The method relies on that the pedestals are aligned and the TOA is calibrated, otherwise the `TRIM_TOT` parameter will run out of range, and the TOT won't trigger.
+
 ...
