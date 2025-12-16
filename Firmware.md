@@ -29,6 +29,9 @@ cat /proc/datadev_0 # eg
 ## Esa25EcalBittware
 For the Bittware card with focus on HcalBackplane or Ecal Single Module Motherboard (SMM).
 
+### Esa25EcalBittware-0xFFFFFFFF-20251214130420-jmmans-8fb766f2
+Add an extra "soft" optical-link reset
+
 ### Esa25EcalBittware-0xFFFFFFFF-20251205113601-jmmans-a81c1dd0
 Functional Fast Control and DAQ for single-link
 
