@@ -82,6 +82,7 @@ See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2
     - should see `READY` is `1`
     - `LINK_WORD` matching `BX_CLK`
     - `LINK_ERROR` is still zero
+    - :spiral_notepad: For the ZCU, you will probably need to do a `LINKTRICK` at this point before `FULLSTATUS` looks good.
 
 ### A Good OPTO.FULLSTATUS
 ```
