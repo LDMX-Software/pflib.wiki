@@ -9,6 +9,8 @@ Setup the ROC:
 
 `EXPERT.ELINKS.AUTO`
 
+When asked whether or not to save the settings to the ROC, chose YES.
+
 ## Take a pedestal run and plot it:
 `DAQ.PEDESTAL`
 
@@ -81,6 +83,9 @@ Take a new pedestal:
 <img width="400" height="300" alt="trimmed_pedestal" src="https://github.com/user-attachments/assets/b0e68d77-f058-484c-b8cd-3b243bd4331e" />
 
 ## TOA alignment
+### TOA_VREF
+
+First we align the link-wise parameter `TOA_VREF` which sets a common TOA voltage threshold.
 
 Run
 
@@ -88,16 +93,27 @@ Run
 TASKS.TOA_VREF_SCAN
 ```
 
-When asked whether or not to save the settings to the ROC, chose YES.
+### TRIM_TOA
+
+Second, we align the channel-wise parameter `TRIM_TOA` which trims the TOA voltage threshold for each channel individually.
+
+Run
+```
+TASKS.TRIM_TOA_SCAN
+```
+
+Now the TOA is calibrated, which sets us up for aligning the TOT.
 
 ## TOT alignment
+
+As in the case of TOA, we begin by setting the link-wise parameter `TOT_VREF` which sets a common TOT voltage threshold. However, the script here will set the `TRIM_TOT` parameter as well.
+
+Run
 
 ```
 TASKS.TOT_SCAN
 ```
 
-When asked whether or not to save the settings to the ROC, chose YES.
-
-Will set a link-wise parameter `TOT_VREF` first, making sure that the voltage threshold is above a target threshold. The target threshold corresponds to some chosen ADC value that we can hardcode in the script. Next we set the channel-wise parameter `TRIM_TOT`, which trims the threshold **down** for each channel. The method relies on that the pedestals are aligned and the TOA is calibrated, otherwise the `TRIM_TOT` parameter will run out of range, and the TOT won't trigger.
+The script sets a link-wise parameter `TOT_VREF` first, making sure that the voltage threshold is above a target threshold. The target threshold corresponds to some chosen ADC value that we have hardcoded in the script. Next we set the channel-wise parameter `TRIM_TOT`, which trims the threshold **down** for each channel. The method relies on that the pedestals are aligned and the TOA is calibrated, otherwise the `TRIM_TOT` parameter will run out of range, and the TOT won't trigger.
 
 ...
