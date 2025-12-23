@@ -153,7 +153,9 @@ DAQ preparation requires slow control access to both the ECON and ROC, and the d
 ### Internal ROR Debug
 The internal pedestal collection is equivalent to running the following commands in the `DAQ.DEBUG` menu.
 - `SW_L1A`
-- `ADV` + `ESPY 0` number of times equal to the number of samples per ROR
+- `ESPY 0` + `ADV` number of times equal to the number of samples per ROR
+
+These commands call the same code that is actually run during internal pedestal collection: we send a **L1A** (level 1 accept), then we **spy** on the links to collect the data, and then **adv**ance the readout pointer to prepare for the next event. For multi-sample configurations, we need to spy and advance for each of the samples.
 
 These commands can therefore walk through the internal pedestal collection while viewing `DAQ.DEBUG.STATUS` and `EXPERT.FAST_CONTROL.STATUS` to make sure the appropriate counters are incrementing.
 
