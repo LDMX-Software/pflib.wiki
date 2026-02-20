@@ -96,7 +96,7 @@ Run
 TASKS.TOA_VREF_SCAN
 ```
 
-### TRIM_TOA
+### TRIM_TOA (THIS IS CURRENTLY NOT WORKING! SKIP FOR NOW!)
 
 Second, we align the channel-wise parameter `TRIM_TOA` which trims the TOA voltage threshold for each channel individually.
 
