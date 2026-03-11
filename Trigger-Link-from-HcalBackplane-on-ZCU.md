@@ -1,0 +1,44 @@
+# Set Up
+## Hardware
+The DAQ link from the HcalBackplane is connected to SFP0 and the output from the TRG (trigger) link from the HcalBackplane is connected to the input of SFP1 (_below_ SFP0).
+
+<img src="https://github.com/user-attachments/assets/7e2a9b40-f0e3-4b8d-8858-379e1b6c7c46" alt="Image of Hcal Backplane with optical fibers connected properly" width="40%" />
+
+<img src="https://github.com/user-attachments/assets/7fa8e365-2a05-47ac-a9df-c6f0a80de25c" width="20%" alt="Image of ZCU Quad-SFP-Cage with the optical fibers connected properly" />
+
+## Firmware
+A small patch was necessary to the "dualtarget" ZCU firmware necessary in order to confirm that the trigger optical link clock was correctly shared with the daq optical link clock.
+
+## Test
+Connecting via Link 0 with `pflpgbt`, you can see the "word rate" for the DAQ and TRIG links are the same (as well as the clocks).
+```
+$ ./build/pflpgbt --do 0
+> OPTO
+> FULLSTATUS
+Olink: DAQ
+Polarity -- TX: 0  RX: 0
+Optical status:
+  BUFFBYPASS_DONE      : 0x0001
+  BUFFBYPASS_ERROR     : 0x0000
+  CDR_LOCK             : 0x0deb
+  CDR_STABLE           : 0x0000
+  LINK_ERRORS          : 0x0003
+  NOT_IN_RESET         : 0x0001
+  READY                : 0x0001
+  RX_RESETDONE         : 0x0001
+  TX_RESETDONE         : 0x0001
+Optical rates:
+  AXIS_clk             : 297.148 MHz (0x488bc)
+  CLOCK_40             : 37.144 MHz (0x9118)
+  DAQ_LINK_CLOCK       : 297.148 MHz (0x488bc)
+  DAQ_LINK_ERROR       : 0.000 MHz (0x0000)
+  DAQ_LINK_WORD        : 37.143 MHz (0x9117)
+  EXT_REFCLK           : 0.000 MHz (0x0000)
+  GTH_REFCLK           : 297.148 MHz (0x488bc)
+  RX-LINK              : 297.148 MHz (0x488bc)
+  S_AXI_ACLK           : 100.000 MHz (0x186a0)
+  TRIG_LINK_CLOCK      : 297.148 MHz (0x488bc)
+  TRIG_LINK_ERROR      : 0.000 MHz (0x0000)
+  TRIG_LINK_WORD       : 37.144 MHz (0x9118)
+```
+This is _after_ using `OPTO.RESET` and `OPTO.LINKTRICK` in order to get the DAQ link `READY 1` and then applying `GENERAL.STANDARD_HCAL` to configure the lpGBTs appropriately.
