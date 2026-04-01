@@ -1,5 +1,13 @@
 There are many different integers floating around trying to specify different "links" and different "channels" and this page is focused on writing down my vocabulary for them.
 
+In short, given a specific hardware setup, there are two ways to refer to a channel coming out of one ECON-D:
+1. ROC-Channel: The index for the ROC you are referring to (>= 0 and < number of ROCs) and the channel in that ROC (>= 0 and < 72)
+    - This is the coordinate system most useful for setting parameters for specific ROCs
+2. eRx-Channel: The index of the eRx _as written by the ECON-D formatter_ (>= 0 and < number of active eRx) and the channel within that eRx (>= 0 and < 36)
+    - This is the coordinate system output by the decoding and the _index_ of the eRx here does **not** refer to the eRx in the manual since eRx that are not enabled are not included in the output packet by the formatter.
+
+The conversion between these two "coordinate systems" for a specific channel can be done with knowledge of the hardware setup (how boards are connected and which ROCs/eRx are active). Below, I've written more detail about where these come from.
+
 ### HGCROC
 The HGCROC has 72 data-collection "channels" split into two "halves" of 36 channels each.
 Each half outputs its own stream of data that needs to be received by downstream hardware or firmware.
@@ -22,7 +30,7 @@ I think the best way to understand all of this "shuffling" is to look at an exam
 
 Let's say that only HGCROC0 on the HcalBackplane is connected. This means we would enable eRx 3 (for HGCROC0 Half 0) and eRx 2 (for HGCROC0 Half 1). After collecting data, the first "link" that is decoded in the ECOND Event Packet is eRx 2 (since eRx 0 and eRx 1 are not enabled) and the second "link" is eRx 3. So, **in this case**, we would have the following table for interpreting the decoded data output by the ECON-D.
 
-ROC-Half | eRx | `ECONDEventPacket` link index
+ROC-Half | eRx | `i_erx`
 ---|---|---
 0 | 3 | 1
 1 | 2 | 0
