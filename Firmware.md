@@ -24,6 +24,31 @@ cat /proc/datadev_N # N is index of Bittware you are talking to
 cat /proc/datadev_0 # eg
 ```
 
+<details>
+<summary>Loading Firmware</summary>
+
+If a SLAC-based firmware is already loaded on the card, then we can use Rogue to interact with the card since the SLAC firmware enables this Rogue connection.
+
+```
+# needs an environment that has access to PyRogue
+sudo python path/to/slaclab/axi-pcie-core/scripts/updatePcieFpga \
+  --dev /dev/datadev_0 \ # change `0` if more than one Bittware card
+  --path path/to/directory/of/firmware/images
+```
+
+If the card does not have SLAC firmware (or it seems to be broken for some reason), then we need to fallback to using Bittware's software toolkit. Below, I've copied a summary of what I've done at UMN. You may need to change the `--device` index if there are more than one Bittware card in the machine. You will need to create a Bittware account and share the Bittware card's serial number in order to get access to the `bwconfig` software.
+
+```
+# 1. clear old firmware
+bwconfig --device=0 --type=fpga --index=0 --erase
+# 2. load new firmware into boot space
+bwconfig --device=0 --load=path/to/image.bit --type=flash --index=0
+# 3. boot FPGA from flash
+bwconfig --device=0 --type=flash --index=0 --start
+```
+
+</details>
+
 # Versions
 
 ## Esa25EcalBittware
