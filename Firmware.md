@@ -47,6 +47,21 @@ bwconfig --device=0 --load=path/to/image.bit --type=flash --index=0
 bwconfig --device=0 --type=flash --index=0 --start
 ```
 
+Now that the FPGA is configured and booted (double check with `bwconfig --list --device=0` to make sure FPGA 0 is "Loaded"), we need to have the system re-enumerate the PCIe busses connected to the system. Technically, you can do this with writing to some `/sys` files but that was not working on the host at UMN[0]. Instead we needed to do a _soft_ reboot (`sudo reboot`). The _soft_ is important - when doing a hard reboot (full power cycle) on the host at UMN, it seemed like the PCI enumeration happened _before_ the FPGA is full powered up - only a soft reboot (where the FPGA is left powered on) allowed for the card to be observed by the kernel.
+
+You can make sure the card is visible with `lspci` although this does not work if the firmware on the FPGA is broken in such a way to prevent it from communicating its headers to the kernel. Bittware provides some reference firmwares that are helpful for testing in case you are suspicious of the firmware you are attempting to load.
+
+[0]: This amounts to doing three writes:
+```
+# 1. detach device from driver
+echo <PCI-address> | sudo tee /sys/bus/pci/devices/<PCI-address>/driver/unbind
+# 2. remove device from enumeration
+echo 1 | sudo tee /sys/bus/pci/devices/<PCI-address>/remove
+# 3. rescan the PCI busses
+echo 1 | sudo tee /sys/bus/pci/rescan
+```
+where `<PCI-address>` looks like `NNNN:MM:XX.Y` and is what was presented in `lspci` as the Bittware or SLAC card (depending on the firmware that was loaded).
+
 </details>
 
 # Versions
