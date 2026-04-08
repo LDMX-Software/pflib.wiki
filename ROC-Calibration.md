@@ -14,6 +14,7 @@ The calibration process follows these steps:
 2. Global pedestal alignment (`INV_VREF_SCAN_LUND`)
 3. Second local pedestal alignment (`LEVEL_PEDESTALS`)
 4. `TOA` alignment (`TOA_VREF_SCAN`)
+5. `TRIM_TOA` alignment (Currently not working!)
 5. `TOT` alignment (`TOT_SCAN`)
 
 ## Plot pedestals
