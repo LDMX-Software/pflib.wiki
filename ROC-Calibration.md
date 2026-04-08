@@ -1,122 +1,127 @@
-Make sure the firmware is loaded, if not:
-`sudo fw-loader load hcal-zcu102`
 
-Setup the ROC:
-`cd to pflib/build`
-`./pftool –z`
- 
+# ROC CALIBRATION
+Make sure the firmware is loaded. If not: `sudo fw-loader load hcal-zcu102`.
+
+Setup the ROC: `cd pflib/build/`, then `./pftool ../config/pftool/config_name.yaml`. Use the specific config for your setup. 
+
 `DAQ.SETUP.STANDARD`
-
 `EXPERT.ELINKS.AUTO`
 
-When asked whether or not to save the settings to the ROC, chose YES.
+Now you're ready to calibrate the H2GCROC. When running the following scripts, if asked whether or not to save the settings to the ROC, chose YES.
 
-## Take a pedestal run and plot it:
-`DAQ.PEDESTAL`
+The calibration process follows these steps:
+1. Local pedestal alignment (`LEVEL_PEDESTALS`)
+2. Global pedestal alignment (`INV_VREF_SCAN_LUND`)
+3. Second local pedestal alignment (`LEVEL_PEDESTALS`)
+4. `TOA` alignment (`TOA_VREF_SCAN`)
+5. `TOT` alignment (`TOT_SCAN`)
 
+## Plot pedestals
+
+Before changing any parameters, you might want to check the general state of each channel. Take pedestal data:
+`DAQ/PEDESTAL
+
+Open another terminal and 
+`cd /pflib`
+plot the produced `.csv`data with
 ```
-cd ../ana/pedestal/
-python violinplot.py ../../build/pedestal_{RUNNUMBER}.csv -o NAME_pedestal.png --ylim 100 300
-```
-
-<img width="400" height="300" alt="init_pedestal" src="https://github.com/user-attachments/assets/cf125980-e9de-475f-9895-fc6d96476d07" />
-
-## Pedestal trimming: trim_inv
-```
-./pftool –z
-TASKS.LEVEL_PEDESTALS
-```
-Allow this to apply the changes to the ROC. 
-
-Take another pedestal: 
-<img width="400" height="300" alt="leveled_pedestal" src="https://github.com/user-attachments/assets/a6d3a027-496d-4622-95b6-d966528d999a" />
-
-
-See more info on the TASKS tab of this wiki. 
-
-## Pedestal trimming: Inv_vref
-
-NOTE! THIS METHOD DOES NOT CURRENTLY WORK FOR LINK 1!
-
-```
-TASKS.INV_VREF_SCAN
-Number of events per point:  [1] 1
-Filename:  [inv_vref_scan_20251010_123843.csv] 
-Channel to scan on link 0 [17] 
-Channel to scan on link 1 [51] 
-```
-(See more info on the TASKS tab of this wiki. )
-
-```
-cd pflib/ana/inv_vref
-inv_vref_align.py with inv_vref_scan.csv
+python ana/pedestal/violinplot.py build/pedestal_{RUNNUMBER}.csv -o NAME_pedestal.png --ylim {lower} {upper}
 ```
 
-that should have been outputted in build folder
+You should see something like this:
+<img width="450" height="450" alt="500948550-cf125980-e9de-475f-9895-fc6d96476d07" src="https://github.com/user-attachments/assets/ce5efa0b-b807-4848-ac58-6eaa15fc686b" />
 
 
-**Example of usage:**
 
-`python3 inv_vref_align.py -f ../../build/inv_vref_scan_20251010_080328.csv -o inv_vref_10oct.yaml -t 100`
+## LEVEL_PEDESTALS
 
-This will take the linear range of the scan and find (performing a linear fit) the `inv_vref` that gives the desired pedestal ADC target (-t argument). 
-
-The output will be stored in a yaml:
-
+Aligns the pedestals over each link. Run 
 ```
-REFERENCEVOLTAGE_0:
-  INV_VREF: 524
-REFERENCEVOLTAGE_1:
-  INV_VREF: 502
+TASKS
+	LEVEL_PEDESTALS
 ```
 
-**Apply the inv_vref values:**
+Now the pedestal distribution should look something like this:
+<img width="450" height="450" alt="500948611-a6d3a027-496d-4622-95b6-d966528d999a" src="https://github.com/user-attachments/assets/4111bdfe-b2f5-4211-a3da-8d476c4f444a" />
 
-Go back to `build`
 
+## INV_VREF_SCAN_LUND
+
+Now we set the reference voltage over the ADCs. This means we align the average pedestal to some target value. Run
 ```
-> ROC.LOAD
---- This command expects a YAML file with page names, parameter names and their values.
-Filename: inv_vref_10oct.yaml
-Update all parameter values on the chip using the defaults in the manual for any values not provided?  (Y/N)  [N] N
-```
-
-Take a new pedestal:
-
-<img width="400" height="300" alt="trimmed_pedestal" src="https://github.com/user-attachments/assets/b0e68d77-f058-484c-b8cd-3b243bd4331e" />
-
-## TOA alignment
-### TOA_VREF
-
-First we align the link-wise parameter `TOA_VREF` which sets a common TOA voltage threshold.
-
-Run
-
-```
-TASKS.TOA_VREF_SCAN
+TASKS
+	INV_VREF_SCAN_LUND
 ```
 
-### TRIM_TOA (THIS IS CURRENTLY NOT WORKING! SKIP FOR NOW!)
+Now the pedestals should look something like this:
+<img width="450" height="450" alt="500948665-b0e68d77-f058-484c-b8cd-3b243bd4331e" src="https://github.com/user-attachments/assets/67e224c6-150d-42d9-9723-bcd06002aded" />
 
-Second, we align the channel-wise parameter `TRIM_TOA` which trims the TOA voltage threshold for each channel individually.
 
+given a target `ADC` of 100.
+
+==Note!== 
+There are currently two versions of `INV_VREF_SCAN`. The second is [under development]{[https://github.com/LDMX-Software/pflib/tree/inv_vref_algo_2}](https://github.com/LDMX-Software/pflib/tree/inv_vref_algo_2%7D). 
+
+## TOA_VREF_SCAN
+
+Aligns the global `TOA` parameters. 
 Run
 ```
-TASKS.TRIM_TOA_SCAN
+TASKS
+	TOA_VREF_SCAN
 ```
 
-Now the TOA is calibrated, which sets us up for aligning the TOT.
+See Analysis section below for plotting.
 
-## TOT alignment
+## TRIM_TOA (Currently not working!)
 
-As in the case of TOA, we begin by setting the link-wise parameter `TOT_VREF` which sets a common TOT voltage threshold. However, the script here will set the `TRIM_TOT` parameter as well.
-
+This script is still under development!
 Run
-
 ```
-TASKS.TOT_SCAN
+TASKS
+	TRIM_TOA_SCAN
 ```
 
-The script sets a link-wise parameter `TOT_VREF` first, making sure that the voltage threshold is above a target threshold. The target threshold corresponds to some chosen ADC value that we have hardcoded in the script. Next we set the channel-wise parameter `TRIM_TOT`, which trims the threshold **down** for each channel. The method relies on that the pedestals are aligned and the TOA is calibrated, otherwise the `TRIM_TOT` parameter will run out of range, and the TOT won't trigger.
+## TOT_SCAN
 
-...
+Aligns the global and local `TOT` parameters. 
+Run
+```
+TASKS
+	TOT_SCAN
+```
+
+# Analysis
+
+## TOT and TOA s-curves
+To analyze `TOA` and `TOT` results, first take data using
+```
+TASKS
+	CHANNEL_WISE_CALIB_SCAN
+```
+
+Chose steps between calibs <= 10 for a precise analysis, but note that this will take some time. All other input parameters can be kept to default. Now you will have `TOA` and `TOT` data for each channel on the chip.
+To analyze the data, run the following in your terminal
+```
+cd pflib
+python ana/tot/s-curves.py build/channel-wise-calib-scan_{DATE}_{TIME}.csv 
+```
+
+This will produce the following figures:
+
+
+which shows the s-curves of the `TOT` and `TOA`. This figure:
+
+shows the linearity of the `ADC` in the non-saturated regime. The line `max non-saturated` is an indicator of when the `TOT` is triggering, i.e. it is synonymous with the `TOT` threshold.
+
+## TOA time walk
+
+Using the same data as for the s-curves, run
+```
+python ana/toa/toa_time_walk.py build/channel-wise-calib-scan_{DATE}_{TIME}.csv 
+```
+
+which will produce the following figure:
+
+
+showing the time walk of the `TOA` on all channels.
