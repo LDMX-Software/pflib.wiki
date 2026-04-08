@@ -29,6 +29,7 @@ python ana/pedestal/violinplot.py build/pedestal_{RUNNUMBER}.csv -o NAME_pedesta
 ```
 
 You should see something like this:
+
 <img width="450" height="450" alt="500948550-cf125980-e9de-475f-9895-fc6d96476d07" src="https://github.com/user-attachments/assets/ce5efa0b-b807-4848-ac58-6eaa15fc686b" />
 
 
@@ -42,6 +43,7 @@ TASKS
 ```
 
 Now the pedestal distribution should look something like this:
+
 <img width="450" height="450" alt="500948611-a6d3a027-496d-4622-95b6-d966528d999a" src="https://github.com/user-attachments/assets/4111bdfe-b2f5-4211-a3da-8d476c4f444a" />
 
 
@@ -54,6 +56,7 @@ TASKS
 ```
 
 Now the pedestals should look something like this:
+
 <img width="450" height="450" alt="500948665-b0e68d77-f058-484c-b8cd-3b243bd4331e" src="https://github.com/user-attachments/assets/67e224c6-150d-42d9-9723-bcd06002aded" />
 
 
@@ -109,8 +112,17 @@ python ana/tot/s-curves.py build/channel-wise-calib-scan_{DATE}_{TIME}.csv
 
 This will produce the following figures:
 
+<img width="800" height="450" alt="toa_s_curve" src="https://github.com/user-attachments/assets/b5efe128-a296-4235-9123-893c62562dcd" />
+
+<img width="800" height="450" alt="tot_s_curve" src="https://github.com/user-attachments/assets/6220e25e-3507-4193-aa3a-22d5169b5d55" />
+
+
+
 
 which shows the s-curves of the `TOT` and `TOA`. This figure:
+
+<img width="450" height="450" alt="adc_linearity" src="https://github.com/user-attachments/assets/ef795a3e-4f02-4c33-9923-caf4ea82a255" />
+
 
 shows the linearity of the `ADC` in the non-saturated regime. The line `max non-saturated` is an indicator of when the `TOT` is triggering, i.e. it is synonymous with the `TOT` threshold.
 
@@ -122,6 +134,9 @@ python ana/toa/toa_time_walk.py build/channel-wise-calib-scan_{DATE}_{TIME}.csv
 ```
 
 which will produce the following figure:
+
+<img width="800" height="450" alt="toa_time_walk" src="https://github.com/user-attachments/assets/abb8c9ee-5650-4594-8570-f62259839ca0" />
+
 
 
 showing the time walk of the `TOA` on all channels.
