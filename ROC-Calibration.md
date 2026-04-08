@@ -58,7 +58,7 @@ TASKS
 
 Now the pedestals should look something like this:
 
-<img width="800" height="450" alt="500948665-b0e68d77-f058-484c-b8cd-3b243bd4331e" src="https://github.com/user-attachments/assets/67e224c6-150d-42d9-9723-bcd06002aded" />
+<img width="450" height="450" alt="500948665-b0e68d77-f058-484c-b8cd-3b243bd4331e" src="https://github.com/user-attachments/assets/67e224c6-150d-42d9-9723-bcd06002aded" />
 
 
 given a target `ADC` of 100.
@@ -122,7 +122,7 @@ This will produce the following figures:
 
 which shows the s-curves of the `TOT` and `TOA`. This figure:
 
-<img width="450" height="450" alt="adc_linearity" src="https://github.com/user-attachments/assets/ef795a3e-4f02-4c33-9923-caf4ea82a255" />
+<img width="800" height="450" alt="adc_linearity" src="https://github.com/user-attachments/assets/ef795a3e-4f02-4c33-9923-caf4ea82a255" />
 
 
 shows the linearity of the `ADC` in the non-saturated regime. The line `max non-saturated` is an indicator of when the `TOT` is triggering, i.e. it is synonymous with the `TOT` threshold.
