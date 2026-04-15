@@ -61,7 +61,15 @@ Now the pedestals should look something like this:
 <img width="450" height="450" alt="500948665-b0e68d77-f058-484c-b8cd-3b243bd4331e" src="https://github.com/user-attachments/assets/67e224c6-150d-42d9-9723-bcd06002aded" />
 
 
-given a target `ADC` of 100.
+given a target `ADC` of 100. 
+
+You can also chose to plot the pedestal distributions. Plot with
+```
+python ana/pedestal/distributions.py build/pedestal_{RUNNUMBER}.csv
+```
+which should provide distributions for each link, looking something like this:
+
+<img width="800" height="450" alt="pedestal_distribution" src="https://github.com/user-attachments/assets/09d2f9a9-116b-4f99-bb8f-087f36e0f802" /> 
 
 ==Note!== 
 There are currently two versions of `INV_VREF_SCAN`. The second is [under development]{[https://github.com/LDMX-Software/pflib/tree/inv_vref_algo_2}](https://github.com/LDMX-Software/pflib/tree/inv_vref_algo_2%7D). 
