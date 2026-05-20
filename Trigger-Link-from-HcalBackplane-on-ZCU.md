@@ -43,7 +43,18 @@ Optical rates:
 ```
 This is _after_ using `OPTO.RESET` and `OPTO.LINKTRICK` in order to get the DAQ link `READY 1` and then applying `GENERAL.STANDARD_HCAL` to configure the lpGBTs appropriately.
 
-## Configure ECON-T
+## Align ECON-T/ROC
+The alignment block that handles tuning the connection between ECON-T and ROCs is the same as the ECON-D, so the task in software only needed to update [the mapping](https://github.com/LDMX-Software/pflib/pull/416).
+
+```
+$ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
+> TASKS
+> SETUP
+> ALIGN_PHASE_WORD
+# choose IECON=1 or IECON=2 for which ECON-T has ROCs connected
+```
+
+## Align ECON-T/lpGBT
 > [!NOTE]
 > The `pflib` developments are being prepared for merge in https://github.com/LDMX-Software/pflib/pull/415
 
