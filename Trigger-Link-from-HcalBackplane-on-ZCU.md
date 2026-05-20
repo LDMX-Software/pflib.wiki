@@ -7,9 +7,9 @@ The DAQ link from the HcalBackplane is connected to SFP0 and the output from the
 <img src="https://github.com/user-attachments/assets/7fa8e365-2a05-47ac-a9df-c6f0a80de25c" width="20%" alt="Image of ZCU Quad-SFP-Cage with the optical fibers connected properly" />
 
 ## Firmware
-A small patch was necessary to the "dualtarget" ZCU firmware necessary in order to confirm that the trigger optical link clock was correctly shared with the daq optical link clock.
+A small patch was necessary to the "dualtarget" ZCU firmware necessary in order to confirm that the trigger optical link clock was correctly shared with the daq optical link clock and in order to capture words from the trigger path.
 
-## Test
+## Check Word Rates
 Connecting via Link 0 with `pflpgbt`, you can see the "word rate" for the DAQ and TRIG links are the same (as well as the clocks).
 ```
 $ ./build/pflpgbt --do 0
@@ -42,3 +42,29 @@ Optical rates:
   TRIG_LINK_WORD       : 37.144 MHz (0x9118)
 ```
 This is _after_ using `OPTO.RESET` and `OPTO.LINKTRICK` in order to get the DAQ link `READY 1` and then applying `GENERAL.STANDARD_HCAL` to configure the lpGBTs appropriately.
+
+## Configure ECON-T
+> [!NOTE]
+> The `pflib` developments are being prepared for merge in https://github.com/LDMX-Software/pflib/pull/415
+
+The configurations stored in pflib are **examples** that show necessary parts.
+- `config/pftool/hcal-backplane-zcu.yaml`: define the target (HcalBackplane on ZCU) and which ROCs are active
+- `config/econ/econt_hcal_stc.yaml`: configure algorithm, formatter buffer, and invert eTx data
+  - will need to update with active eRx due to which ROCs are active
+
+```
+$ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
+> ECON
+> IECON 1 # switch to ECON-T that has a ROC connected
+> LOAD config/econ/econt_hcal_stc.yaml
+> RUNMODE
+> EXIT
+> TASKS
+> SETUP
+> ALIGN_ECON_LPGBT
+# make sure to do the same IECON!
+> EXIT
+> TRIG
+> ALIGN_READ
+# view eTx streams output by ECON-T
+```
