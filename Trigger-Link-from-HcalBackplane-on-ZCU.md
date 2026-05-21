@@ -43,6 +43,8 @@ Optical rates:
 ```
 This is _after_ using `OPTO.RESET` and `OPTO.LINKTRICK` in order to get the DAQ link `READY 1` and then applying `GENERAL.STANDARD_HCAL` to configure the lpGBTs appropriately.
 
+You may also need to do `OPTO.RESET` on the `TRG` Olink which can be done by `OPTO.CHOOSE` the `TRG` link before running `OPTO.RESET`.
+
 ## Align ECON-T/ROC
 The alignment block that handles tuning the connection between ECON-T and ROCs is the same as the ECON-D, so the task in software only needed to update [the mapping](https://github.com/LDMX-Software/pflib/pull/416).
 
