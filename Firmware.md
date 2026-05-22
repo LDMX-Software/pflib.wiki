@@ -14,9 +14,19 @@ drwxr-xr-x 3 root root 4096 Apr 11 16:37 lpgbt-zcu102
 ```
 You can check the version of this firmware by inspecting the name of the installed RPM.
 ```
-[eichl008@umn-zcu102-ldmx ~]$ rpm -qa '*hcal-zcu102*'
+[eichl008@umn-zcu102-ldmx ~]$ rpm -qa '*dualtarget-zcu102*'
 ldmxfw-hcal-zcu102-20250529_120007-10dbd92.noarch
 ```
+
+<details>
+<summary>Loading Firmware</summary>
+
+On the ZCU, Jeremy has been packaging the firmware within RPMs which we can "install" and then "load".
+1. Copy the RPM from the Google Drive onto the ZCU somehow
+2. Install the RPM onto the system: `sudo dnf install /full/path/to/ldmxfw-dualtarget-zcu102-YYYYMMDD_HHMMSS-XXXXXXX.noarch.rpm`
+3. Load firmware: `sudo fw-loader reload`
+
+</details>
 
 ## On Bittware Host
 ```
