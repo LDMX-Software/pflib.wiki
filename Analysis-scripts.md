@@ -1,1 +1,1 @@
-test
+Pflib has a wide variety of data analysis and plotting scripts, located in the ana/ directory. These scripts serve to interpret the data gathered via pftool DAQ functions.
