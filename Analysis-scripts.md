@@ -88,7 +88,7 @@ The user is provided with range of plotting tools for outlier analysis. These ar
 
 The initial settings for the script are as follows:
 * `-s` - Number of samples per phase (sample number chosen in the time-scan);
-* `-st` - Choose a method for outlier identification (default: CLUSTER); 
+* `-st` - Choose a method for outlier identification: CLUSTER, DELTA-ADC, STDEV. Default: CLUSTER; 
 * `-t` - Set the threshold ADC-value for a DELTA-ADC identification-scan (-h says "STDEV scan", which is a mistake);
 * `-ph` - Perform and plot phase analysis of the outliers (include -pd for plot directory path);
 * `-be` - Perform analysis to evaluate multiple channels and CALIBs in terms of outliers found;
