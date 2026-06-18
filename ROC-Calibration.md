@@ -10,9 +10,9 @@ Setup the ROC: `cd pflib/build/`, then `./pftool ../config/pftool/config_name.ya
 Now you're ready to calibrate the H2GCROC. When running the following scripts, if asked whether or not to save the settings to the ROC, chose YES.
 
 The calibration process follows these steps:
-1. Local pedestal alignment (`LEVEL_PEDESTALS`)
-2. Global pedestal alignment (`INV_VREF_SCAN_LUND`)
-3. Second local pedestal alignment (`LEVEL_PEDESTALS`)
+1. Local pedestal alignment (`LOCAL_PEDESTAL_LEVEL`)
+2. Global pedestal alignment (`GLOBAL_PEDESTAL_LEVEL`)
+3. Second local pedestal alignment (`LOCAL_PEDESTAL_LEVEL`)
 4. `TOA` alignment (`TOA_VREF_SCAN`)
 5. `TRIM_TOA` alignment (Currently not working!)
 5. `TOT` alignment (`TOT_SCAN`)
@@ -35,12 +35,12 @@ You should see something like this:
 
 
 
-## LEVEL_PEDESTALS
+## LOCAL_PEDESTAL_LEVEL
 
 Aligns the pedestals over each link. Run 
 ```
 TASKS
-	LEVEL_PEDESTALS
+	LOCAL_PEDESTAL_LEVEL
 ```
 
 Now the pedestal distribution should look something like this:
@@ -48,12 +48,12 @@ Now the pedestal distribution should look something like this:
 <img width="450" height="450" alt="500948611-a6d3a027-496d-4622-95b6-d966528d999a" src="https://github.com/user-attachments/assets/4111bdfe-b2f5-4211-a3da-8d476c4f444a" />
 
 
-## INV_VREF_SCAN_LUND
+## GLOBAL_PEDESTAL_LEVEL
 
 Now we set the reference voltage over the ADCs. This means we align the average pedestal to some target value. Run
 ```
 TASKS
-	INV_VREF_SCAN_LUND
+	GLOBAL_PEDESTAL_LEVEL
 ```
 
 Now the pedestals should look something like this:
@@ -70,9 +70,6 @@ python ana/pedestal/distributions.py build/pedestal_{RUNNUMBER}.csv
 which should provide distributions for each link, looking something like this:
 
 <img width="800" height="450" alt="pedestal_distribution" src="https://github.com/user-attachments/assets/09d2f9a9-116b-4f99-bb8f-087f36e0f802" /> 
-
-==Note!== 
-There are currently two versions of `INV_VREF_SCAN`. The second is [under development]{[https://github.com/LDMX-Software/pflib/tree/inv_vref_algo_2}](https://github.com/LDMX-Software/pflib/tree/inv_vref_algo_2%7D). 
 
 ## TOA_VREF_SCAN
 
