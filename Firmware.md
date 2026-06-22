@@ -95,7 +95,8 @@ Original, able to do basic Slow Control motions with an HcalBackplane
 This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal Single Module Motherboard (SMM).
 
 ### dualtarget-zcu102-20260512_150830-b76d4c81
-Include capture of words from the the TRIG fiber and we can now observe ECON-T/lpGBT alignment: [notes](https://github.com/LDMX-Software/pflib/wiki/Trigger-Link-from-HcalBackplane-on-ZCU).
+- Include capture of words from the the TRIG fiber and we can now observe ECON-T/lpGBT alignment: [notes](https://github.com/LDMX-Software/pflib/wiki/Trigger-Link-from-HcalBackplane-on-ZCU).
+- Add `econd-buffer-1` to enable data capture from SFP2/3
 
 ### dualtarget-zcu102-20260311_102835-9ef579c1
 Update to patch synchronizing clock between DAQ and TRG links. `TRIG_LINK_CLOCK` and `TRIG_LINK_WORD` now match the `DAQ_*` rates (assuming [appropriate setup procedures](https://github.com/LDMX-Software/pflib/wiki/Trigger-Link-from-HcalBackplane-on-ZCU) have been done).
