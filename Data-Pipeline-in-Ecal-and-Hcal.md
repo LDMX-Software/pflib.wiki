@@ -24,6 +24,7 @@ style START2 fill-opacity:0, stroke-opacity:0, height:0px;
 ```
 
 In order to be able to successfully collect data, we need to make sure all of the "pipes" in this data pipeline are well aligned.
-- `tasks.setup.phase_word_align` -> aligns the HGCROC<->ECON pipes
-- `tasks.setup.align_econ_lpgbt` -> aligns the ECON<->lpGBT pipe
+- `tasks.setup.phase_word_align` -> aligns the HGCROC<->ECON pipes by making sure the HGCROCs and the ECON agree on what a "bit" is (phase alignment) and where new "words" start (word alignment)
+- `tasks.setup.align_econ_lpgbt` -> aligns the ECON<->lpGBT pipe by making sure the ECON and lpGBT agree what a bit is and where word boundaries are
 - `tasks.setup.check_lpgbt_backend` -> checks that the lpGBT<->Software pipe is aligned (developed in https://github.com/LDMX-Software/pflib/pull/415)
+  - this has not been an identifiable issue until attempting to capture trigger path data, so we haven't looked at it in much detail
