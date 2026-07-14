@@ -94,8 +94,12 @@ Original, able to do basic Slow Control motions with an HcalBackplane
 ## dualtarget-zcu102
 This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal Single Module Motherboard (SMM).
 
+### dualtarget-zcu102-20260624_151622-d51056fa
+- latest build of same commit, unsure if there were uncommitted fixes to this build
+
 ### dualtarget-zcu102-20260624_135405-d51056fa
-- more attempts to get BER down to zero between TRG lpGBT and software, may not be functional but sharing to test other hardware setups
+- more attempts to get BER down to zero between TRG lpGBT and software (ended up being an lpGBT configuration issue)
+- partial fix to optical fiber error counting (works on DAQ fibers, unsure if interpreting correctly on TRG fibers)
 
 ### dualtarget-zcu102-20260512_150830-b76d4c81
 - Include capture of words from the the TRIG fiber and we can now observe ECON-T/lpGBT alignment: [notes](https://github.com/LDMX-Software/pflib/wiki/Trigger-Link-from-HcalBackplane-on-ZCU).
