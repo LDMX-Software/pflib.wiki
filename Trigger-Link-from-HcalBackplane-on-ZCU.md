@@ -95,13 +95,13 @@ by splitting the 32b words into the BX numbers (shown in decimal) and the idle p
 
 If everything is aligned properly you should see an output that looks like
 ```
- 0 : 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526
- 1 : 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526
- 2 : 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526
+00 : | 10 526 10 526 | 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526 | 15 526 15 526 | 00 526 00 526 | 01 526 01 526
+01 : | 10 526 10 526 | 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526 | 15 526 15 526 | 00 526 00 526 | 01 526 01 526
+02 : | 10 526 10 526 | 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526 | 15 526 15 526 | 00 526 00 526 | 01 526 01 526
 ```
 Key Features:
 - Two copies of the same BX number in each 32b word (separated by `|`)
-- BX numbers increment by one between 32b words
+- BX numbers increment by one between 32b words and are modulo 16 (the special BX number of 31 is used to distinguish orbit boundaries)
 - BX numbers are the same across links (rows)
 - idle patterns are all uniformly equal to the expected pattern
 
