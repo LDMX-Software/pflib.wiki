@@ -7,7 +7,7 @@ The DAQ link from the HcalBackplane is connected to SFP0 and the output from the
 <img src="https://github.com/user-attachments/assets/7fa8e365-2a05-47ac-a9df-c6f0a80de25c" width="20%" alt="Image of ZCU Quad-SFP-Cage with the optical fibers connected properly" />
 
 ## Firmware
-A small patch was necessary to the "dualtarget" ZCU firmware necessary in order to confirm that the trigger optical link clock was correctly shared with the daq optical link clock and in order to capture words from the trigger path.
+A small patch was necessary to the "dualtarget" ZCU firmware necessary in order to confirm that the trigger optical link clock was correctly shared with the daq optical link clock and in order to capture words from the trigger path. Make sure you are on the latest ZCU firmware listed on the [[firmware page|Firmware]].
 
 ## Check Word Rates
 Connecting via Link 0 with `pflpgbt`, you can see the "word rate" for the DAQ and TRIG links are the same (as well as the clocks).
@@ -44,7 +44,25 @@ Optical rates:
 This is _after_
 - using `OPTO.RESET` and `OPTO.LINKTRICK` in order to get the DAQ link `READY 1`
 - applying `GENERAL.STANDARD_HCAL` to configure the lpGBTs appropriately
+  - using a recent version of pflib is necessary here since the TRG lpGBT configuration needed to be updated! [PR 415](https://github.com/LDMX-Software/pflib/pull/415)
 - `opto.linktrick` after using `opto.choose` to switch to the `TRG` link
+
+## Initialize ECON-T
+The configurations stored in pflib are **examples** that show necessary parts.
+- `config/pftool/hcal-backplane-zcu.yaml`: define the target (HcalBackplane on ZCU) and which ROCs are active
+- `config/econ/econt_hcal_stc.yaml`: configure algorithm, formatter buffer, and invert eTx data
+  - will need to update which eRx are active according to which ROCs are active
+```
+$ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
+> ECON
+> IECON 1 # switch to ECON-T that has a ROC connected
+> LOAD config/econ/econt_hcal_stc.yaml
+> RUNMODE
+> IECON 2 # can also do the other ECON-T
+> LOAD config/econ/econt_hcal_stc.yaml
+> RUNMODE
+> EXIT
+```
 
 ## Align ECON-T/ROC
 The alignment block that handles tuning the connection between ECON-T and ROCs is the same as the ECON-D, so the task in software only needed to update [the mapping](https://github.com/LDMX-Software/pflib/pull/416).
@@ -58,26 +76,36 @@ $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
 ```
 
 ## Align ECON-T/lpGBT
-> [!NOTE]
-> The `pflib` developments are being prepared for merge in https://github.com/LDMX-Software/pflib/pull/415
-
-The configurations stored in pflib are **examples** that show necessary parts.
-- `config/pftool/hcal-backplane-zcu.yaml`: define the target (HcalBackplane on ZCU) and which ROCs are active
-- `config/econ/econt_hcal_stc.yaml`: configure algorithm, formatter buffer, and invert eTx data
-  - will need to update with active eRx due to which ROCs are active
 
 ```
 $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
-> ECON
-> IECON 1 # switch to ECON-T that has a ROC connected
-> LOAD config/econ/econt_hcal_stc.yaml
-> RUNMODE
-> EXIT
 > TASKS
 > SETUP
 > ALIGN_ECON_LPGBT
-# make sure to do the same IECON!
+# make sure to do the right IECON as before!
 > EXIT
+```
+
+## View TRG Data Stream
+The ECON-T outputs a known pattern of data when we send a `link_reset_econt` command to it.
+The 32b words should contain two copies of the 16b idle word.
+The 16b idle word is a 5b BX number followed by the 11b idle pattern we configure to be `0x526`.
+The `ALIGN_READ` command can decode for this pattern to make it easier for you to observe
+by splitting the 32b words into the BX numbers (shown in decimal) and the idle pattern (shown in hex).
+
+If everything is aligned properly you should see an output that looks like
+```
+ 0 : 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526
+ 1 : 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526
+ 2 : 11 526 11 526 | 12 526 12 526 | 13 526 13 526 | 14 526 14 526
+```
+Key Features:
+- Two copies of the same BX number in each 32b word (separated by `|`)
+- BX numbers increment by one between 32b words
+- BX numbers are the same across links (rows)
+- idle patterns are all uniformly equal to the expected pattern
+
+```
 > TRIG
 > ALIGN_READ
 # view eTx streams output by ECON-T
