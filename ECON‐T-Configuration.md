@@ -6,7 +6,7 @@ The ECON-T has many different output modes and, after discussion with Jeremy and
 - might want to use the multiplexer later to map e.g. ECON-T-0 eRx0 to ROC0 TRG instead of ROC1-TRG3 (the current default), this is interwoven with cabling since our goal is to have both ends of a quad bar summed into super trigger cells (STCs) by the ECON-Ts.
 - have 5E+4M encoding using all 9 bits: `AlgoDroplsb.Global.drop_lsb = 1`
 - select STC algorithm: `ConfigAlgo.Global.alg_type = 1`
-- `FormatterBuffer.global.stc_type = 0` ???
+- `FormatterBuffer.global.stc_type = 0` choose STC4 instead of the default STC16 (`stc_type = 1`)
 
 ### Ecal
 - 12 eRx: `erx.NN_enable = 1` for all `NN`:6 ROCs each with 2 halves -> all 12 eRx in use (like the ECON-D)
