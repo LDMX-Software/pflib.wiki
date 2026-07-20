@@ -114,7 +114,7 @@ Key Features:
 ## Capture TRG Path Data
 
 > [!WARNING]
-> From here forward, software developments are being preparted on the [`442-time-in-trg-path`](https://github.com/LDMX-Software/pflib/tree/442-time-in-trg-path) branch and will require a to-be-posted firmware update as well.
+> From here forward, software developments are being prepared on the [`442-time-in-trg-path`](https://github.com/LDMX-Software/pflib/tree/442-time-in-trg-path) branch and will require a to-be-posted firmware update as well.
 
 The default configuration of the firmware has many of these firmware parameters set to zero.
 You must update them before you can appropriately capture TRG path data.
@@ -124,27 +124,42 @@ You must update them before you can appropriately capture TRG path data.
 - `trig.presamples`: index within the set of samples where the primary sample of interest is (i.e. where we expect "in time" to be)
 - `trig.econid`: ID number to go with this ECON-T, stored in output header (see below)
 
-Example is with one ROC connected to one ECON-T that outputs three links.
-There was no pedestal subtraction being applied to the ROC so the STC sums
-being reported are relatively large.
+The example below is with one ROC connected to one ECON-T that outputs three links.
+There was no pedestal subtraction being applied on the ROC so the STC sums that are connected to a ROC are relatively large.
 ```
  > EVENT_SPY 
-10a4040e -> econ_id = 41, datasize = 14
-13044002 -> n_links = 3, presamples = 1, samples = 4
+10a4040e
+13004143
 40005020
 10080444
 a2d148b0
 5000d020
 10080444
 a2d148b0
-60005020
+6000d020
 10080444
 a2d148b0
 70005020
 10080444
 a2d148b0
+econ_id = 41 n_samples = 4
+BX STC1 STC2 STC3 STC4 STC5 STC6 STC7 STC8
+ 4    8    8    8    8  274  278  276  278
+ 5    8    8    8    8  274  278  276  278
+ 6    8    8    8    8  274  278  276  278
+ 7    8    8    8    8  274  278  276  278
 ```
 
 ## Time-In TRG Path Capture
-- need to do pedestal subtraction on ROC(s) (`CH_##.ADC_PEDESTAL` or use `HALFWISE_#.ADC_PEDESTAL` shortcut)
-- high charge pulse 
+The `trig.timein` command can deduce the `pipeline` setting and "time-in" the TRG path data collection by
+setting the pedestals and thresholds on the ROC to their maxima to make a pulse stand out more in the sums
+and then injecting a pulse into a known channel.
+
+## Self-Trigger on Calibration Pulse
+The firmware is unable to temporarily raise the ROC's pedestals and thresholds like the software is,
+so you must update the ROC configuration to set its pedestals and acceptance thresholds.
+The pedestals (`CH_##.ADC_PEDESTAL` or use `HALFWISE_#.ADC_PEDESTAL` shortcut) are subtracted from
+the observed value within the ROC on the TRG path while the thresholds (`DIGITALHALF_#.ADC_TH`) are
+used to suppress normal fluctuations of the pedestal.
+
+- high charge pulse
