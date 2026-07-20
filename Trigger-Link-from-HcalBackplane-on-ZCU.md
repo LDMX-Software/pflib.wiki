@@ -110,3 +110,41 @@ Key Features:
 > ALIGN_READ
 # view eTx streams output by ECON-T
 ```
+
+## Capture TRG Path Data
+
+> [!WARNING]
+> From here forward, software developments are being preparted on the [`442-time-in-trg-path`](https://github.com/LDMX-Software/pflib/tree/442-time-in-trg-path) branch and will require a to-be-posted firmware update as well.
+
+The default configuration of the firmware has many of these firmware parameters set to zero.
+You must update them before you can appropriately capture TRG path data.
+
+- `trig.pipeline`: how many BX ago we should start the capture
+- `trig.samples_per_l1a`: number of samples to capture on each L1A
+- `trig.presamples`: index within the set of samples where the primary sample of interest is (i.e. where we expect "in time" to be)
+- `trig.econid`: ID number to go with this ECON-T, stored in output header (see below)
+
+Example is with one ROC connected to one ECON-T that outputs three links.
+There was no pedestal subtraction being applied to the ROC so the STC sums
+being reported are relatively large.
+```
+ > EVENT_SPY 
+10a4040e -> econ_id = 41, datasize = 14
+13044002 -> n_links = 3, presamples = 1, samples = 4
+40005020
+10080444
+a2d148b0
+5000d020
+10080444
+a2d148b0
+60005020
+10080444
+a2d148b0
+70005020
+10080444
+a2d148b0
+```
+
+## Time-In TRG Path Capture
+- need to do pedestal subtraction on ROC(s) (`CH_##.ADC_PEDESTAL` or use `HALFWISE_#.ADC_PEDESTAL` shortcut)
+- high charge pulse 
