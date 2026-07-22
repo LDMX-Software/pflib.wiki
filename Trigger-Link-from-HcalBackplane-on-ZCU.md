@@ -155,6 +155,12 @@ The `trig.timein` command can deduce the `pipeline` setting and "time-in" the TR
 setting the pedestals and thresholds on the ROC to their maxima to make a pulse stand out more in the sums
 and then injecting a pulse into a known channel.
 
+- pipeline: 5
+- samples_per_l1a: 8
+- presamples: 1
+- charge_to_l1a: 60
+- roc.l1offset: 48
+
 ## Self-Trigger on Calibration Pulse
 The firmware is unable to temporarily raise the ROC's pedestals and thresholds like the software is,
 so you must update the ROC configuration to set its pedestals and acceptance thresholds.
@@ -162,4 +168,12 @@ The pedestals (`CH_##.ADC_PEDESTAL` or use `HALFWISE_#.ADC_PEDESTAL` shortcut) a
 the observed value within the ROC on the TRG path while the thresholds (`DIGITALHALF_#.ADC_TH`) are
 used to suppress normal fluctuations of the pedestal.
 
-- high charge pulse
+The trigger algorithm settings need to be updated as well. At UMN, we have ROC0 connected and it is directed into STC6 and STC7, so all of the thresholds should be kept at 0 except for thresholds 6 and 7 which should be set to something above `0x8`. Even with these settings, the external L1A should not be left on for too long. While I have observed the occupancy stay at `0` without a calib pulse for ~dozen seconds, I have also observed the event buffer of 127 fill up when leaving it one for several minutes.
+
+The trigger decision now needs to be routed through the FC block, so the `roc.l1offset` and the `pipeline` need to be increased to account for this extra time. At UMN, we found adding 12 to both aligned allowed you to observe the self-trigger calibration pulse. The `self_trigger` command in the `trig` menu allows you to test these settings until you find one that works.
+
+- pipeline: 17
+- roc.l1offset: 60
+
+## Self-Trigger on Cosmics
+TBD
