@@ -161,6 +161,15 @@ and then injecting a pulse into a known channel.
 - charge_to_l1a: 60
 - roc.l1offset: 48
 
+With multi-sample enabled (`daq.config` using more than one sample per ROR), then we only need one sample per L1A
+for the trigger path capture.
+
+- pipeline: 6
+- samples_per_l1a: 1
+- presamples: 0
+- charge_to_l1a: 59
+- roc.l1offset: 48
+
 ## Self-Trigger on Calibration Pulse
 The firmware is unable to temporarily raise the ROC's pedestals and thresholds like the software is,
 so you must update the ROC configuration to set its pedestals and acceptance thresholds.
