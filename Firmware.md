@@ -94,6 +94,12 @@ Original, able to do basic Slow Control motions with an HcalBackplane
 ## dualtarget-zcu102
 This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal Single Module Motherboard (SMM).
 
+### dualtarget-zcu102-20260723_124555-4b78e8db
+- patched up trigger data capture block
+- inclusion of basic any-high-peak trigger algorithm
+- inclusion of firmware histogram block
+- second `trigpath-1` block for potential access to ECON-T2 of HcalBackplane (untested)
+
 ### dualtarget-zcu102-20260624_151622-d51056fa
 - latest build of same commit, unsure if there were uncommitted fixes to this build
 
