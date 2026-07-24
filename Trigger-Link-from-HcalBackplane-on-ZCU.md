@@ -126,6 +126,9 @@ Key Features:
 
 ## Capture TRG Path Data
 
+> [!NOTE]
+> Make sure to update the firmware to the latest version (20260723), otherwise the capture will be buggy and the trigger algorithm non-existent!
+
 The default configuration of the firmware has many of these firmware parameters set to zero.
 You must update them before you can appropriately capture TRG path data.
 
@@ -280,19 +283,27 @@ algo output available? no
 ```
 You can use the `TRIG.ALGO.CONFIG` command to update the history veto mask and thresholds.
 
-## Self-Trigger on Calibration Pulse
-The firmware is unable to temporarily raise the ROC's pedestals and thresholds like the software is,
-so you must update the ROC configuration to set its pedestals and acceptance thresholds.
+## Self-Trigger on Calib Pulse
+The `TRIG.SELF_TRIG` command tests to see if we can observe a charge pulse when using our rudimentary trigger algorithm as the trigger.
+It does this by disabling the L1A that normally follows the calib pulse command and then enabling the external trigger (along with a "single shot" prevention mechanism to avoid saturating the buffer if the algo is poorly configured).
+
+The trigger decision now needs to be routed through the FC block, so the `roc.l1offset` and the `pipeline` need to be increased to account for this extra time. At UMN, we found adding 12 to both allowed you to observe the self-trigger calibration pulse. The `self_trigger` command in the `trig` menu allows you to test these settings until you find one that works.
+
+- pipeline: 17
+- roc.l1offset: 60
+
+## Self-Trigger Charge Injection Run
+The previous two tests temporarily apply the maximum pedestals and thresholds onto the ROC that is being studied in order to avoid triggering on normal electronics noise. In real data collection, the ROC should be pre-configured with these pedestals and thresholds.
 The pedestals (`CH_##.ADC_PEDESTAL` or use `HALFWISE_#.ADC_PEDESTAL` shortcut) are subtracted from
 the observed value within the ROC on the TRG path while the thresholds (`DIGITALHALF_#.ADC_TH`) are
 used to suppress normal fluctuations of the pedestal.
 
-The trigger algorithm settings need to be updated as well. At UMN, we have ROC0 connected and it is directed into STC6 and STC7, so all of the thresholds should be kept at 0 except for thresholds 6 and 7 which should be set to something above `0x8`. Even with these settings, the external L1A should not be left on for too long. While I have observed the occupancy stay at `0` without a calib pulse for ~dozen seconds, I have also observed the event buffer of 127 fill up when leaving it one for several minutes.
+The trigger algorithm settings need to be updated as well. At UMN, we have ROC0 connected and it is directed into STC6 and STC7, so all of the thresholds should be kept at 0 except for thresholds 6 and 7 which should be set to something above `0x8`. Even with these settings, the external L1A should not be left on for too long.
 
-The trigger decision now needs to be routed through the FC block, so the `roc.l1offset` and the `pipeline` need to be increased to account for this extra time. At UMN, we found adding 12 to both aligned allowed you to observe the self-trigger calibration pulse. The `self_trigger` command in the `trig` menu allows you to test these settings until you find one that works.
+You can then manually disable the L1A following the charge pulse command (`expert.fast_control.calib`), enable external L1As (`daq.setup.enable`) (_without_ enabling the gating!) and then attempt a charge injection run (`daq.charge`).
+Be sure to check `daq.status` after you enable external L1As to make sure the buffer didn't immediately saturate. If your ROCs are well configured (with good pedestals and thresholds that suppress normal electronics noise) and the trigger algorithm's thresholds are set high enough to only trigger on particuarly-high pulses, then the event occupancy should stay at zero.
 
-- pipeline: 17
-- roc.l1offset: 60
+:warning: This is not well studied and should not be used for normal chip tuning. It is just a way to check the operation of the trigger algorithm.
 
 ## Self-Trigger on Cosmics
 TBD
