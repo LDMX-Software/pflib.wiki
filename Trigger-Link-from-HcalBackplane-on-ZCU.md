@@ -47,7 +47,7 @@ This is _after_
   - using a recent version of pflib is necessary here since the TRG lpGBT configuration needed to be updated! [PR 415](https://github.com/LDMX-Software/pflib/pull/415)
 - `opto.linktrick` after using `opto.choose` to switch to the `TRG` link
 
-## Initialize ECON-T
+## Initialize ECONs
 The configurations stored in pflib are **examples** that show necessary parts.
 - `config/pftool/hcal-backplane-zcu.yaml`: define the target (HcalBackplane on ZCU) and which ROCs are active
 - `config/econ/econt_hcal_stc.yaml`: configure algorithm, formatter buffer, and invert eTx data
@@ -55,6 +55,8 @@ The configurations stored in pflib are **examples** that show necessary parts.
 ```
 $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
 > ECON
+> IECON 0
+> LOAD config/econ/econd_slac_lab1_init.yaml
 > IECON 1 # switch to ECON-T that has a ROC connected
 > LOAD config/econ/econt_hcal_stc.yaml
 > RUNMODE
@@ -64,8 +66,16 @@ $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
 > EXIT
 ```
 
+> [!WARNING]
+> The current trigger path firmware keeps the ECON-T streams separate and only ECON-T1 is being viewed by the software.
+> Expanding the software to look at both ECON-Ts on the HcalBackplane is not impossible, just would require a more thoughtful design of the `pflib::TRIG` interface.
+
 ## Align ECON-T/ROC
 The alignment block that handles tuning the connection between ECON-T and ROCs is the same as the ECON-D, so the task in software only needed to update [the mapping](https://github.com/LDMX-Software/pflib/pull/416).
+
+> [!NOTE]
+> I (Tom) have observed the ECON-T/ROC alignment to be more likely to fail if the ECON-D and the ROC aren't aligned,
+> so make sure that the ECON-D/ROC alignment has been done **first**.
 
 ```
 $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
@@ -76,6 +86,8 @@ $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
 ```
 
 ## Align ECON-T/lpGBT
+Same comment here as above where the ECON-D/lpGBT should be aligned before attempting ECON-T/lpGBT alignment.
+I have also observed that it sometimes takes multiple tries of the ECON-T/lpGBT alignment before it works.
 
 ```
 $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
@@ -90,7 +102,7 @@ $ ./build/pftool config/pftool/hcal-backplane-zcu.yaml
 The ECON-T outputs a known pattern of data when we send a `link_reset_econt` command to it.
 The 32b words should contain two copies of the 16b idle word.
 The 16b idle word is a 5b BX number followed by the 11b idle pattern we configure to be `0x526`.
-The `ALIGN_READ` command can decode for this pattern to make it easier for you to observe
+The `TRIG.ALIGN.READ` command can decode for this pattern to make it easier for you to observe
 by splitting the 32b words into the BX numbers (shown in decimal) and the idle pattern (shown in hex).
 
 If everything is aligned properly you should see an output that looks like
@@ -107,27 +119,40 @@ Key Features:
 
 ```
 > TRIG
-> ALIGN_READ
+> ALIGN
+> READ
 # view eTx streams output by ECON-T
 ```
 
 ## Capture TRG Path Data
-
-> [!WARNING]
-> From here forward, software developments are being prepared on the [`442-time-in-trg-path`](https://github.com/LDMX-Software/pflib/tree/442-time-in-trg-path) branch and will require a to-be-posted firmware update as well.
 
 The default configuration of the firmware has many of these firmware parameters set to zero.
 You must update them before you can appropriately capture TRG path data.
 
 - `trig.pipeline`: how many BX ago we should start the capture
 - `trig.samples_per_l1a`: number of samples to capture on each L1A
+  - This should be 1 in all cases except expert debugging. If you want more trig samples, you should also collect more daq samples in which case you should use `daq.setup.config` to update the number of samples.
 - `trig.presamples`: index within the set of samples where the primary sample of interest is (i.e. where we expect "in time" to be)
+  - This should be 0 for the same reasons as above.
 - `trig.econid`: ID number to go with this ECON-T, stored in output header (see below)
 
 The example below is with one ROC connected to one ECON-T that outputs three links.
+The DAQ is configured to readout 8 samples per readout request.
 There was no pedestal subtraction being applied on the ROC so the STC sums that are connected to a ROC are relatively large.
 ```
- > EVENT_SPY 
+ # in the TRIG menu
+ > STATUS                                                                                                                                                                                                                                     
+pipeline: 5                                                                                                                                                                                                                                   
+econ_id : 21                                                                                                                                                                                                                                  
+samples_per_l1a: 1                                                                                                                                                                                                                            
+presamples: 0                                                                                                                                                                                                                                 
+capture delay: 30                                                                                                                                                                                                                             
+link 0 bx delay: 0                                                                                                                                                                                                                            
+link 1 bx delay: 0                                                                                                                                                                                                                            
+link 2 bx delay: 0
+ > EXPERT
+ > SW_ROR
+ > EVENT_SPY
 10a4040e
 13004143
 40005020
@@ -148,13 +173,41 @@ BX STC1 STC2 STC3 STC4 STC5 STC6 STC7 STC8
  5    8    8    8    8  274  278  276  278
  6    8    8    8    8  274  278  276  278
  7    8    8    8    8  274  278  276  278
+ > EXIT
+ > ALGO
+ > SPY # just to clear algo output buffer
+10000403
+11001001
+c0000000
+10000403
+11001002
+c0000000
+10000403
+11001003
+c0000000
+10000403
+11001004
+c0000000
+10000403
+11001005
+c0000000
+10000403
+11001006
+c0000000
+10000403
+11001007
+c0000000
+10000403
+11001008
+c0000000
 ```
 
 ## Time-In TRG Path Capture
-The `trig.timein` command can deduce the `pipeline` setting and "time-in" the TRG path data collection by
-setting the pedestals and thresholds on the ROC to their maxima to make a pulse stand out more in the sums
-and then injecting a pulse into a known channel.
+The `trig.timein` command can help you deduce the necessary settings of the trigger capture and charge injection
+so that the TRG path data is captured at the same time as the pulse is passing through it.
 
+At UMN, I found the following settings were reliably working well when only one sample was being captured per
+readout request.
 - pipeline: 5
 - samples_per_l1a: 8
 - presamples: 1
@@ -169,6 +222,63 @@ for the trigger path capture.
 - presamples: 0
 - charge_to_l1a: 59
 - roc.l1offset: 48
+
+A successful time-in looks like the following. The `sample of interest` labels point at the locations where
+the DAQ data is high above its pedestal, the TRG sum is also high, and the algo output is triggering.
+
+```
+DAQ Data
+     pedestal ->  charge
+ i:  t-1   t  ->  t-1   t 
+ 0:  199  200 ->  201  203
+ 1:  200  201 ->  203  515 <- sample of interest
+ 2:  201  200 ->  515  195
+ 3:  200  202 ->  195  200
+ 4:  202  201 ->  200  202
+ 5:  201  201 ->  202  200
+ 6:  201  199 ->  200  201
+ 7:  199  202 ->  201  201
+TRG Data
+ i:  ped -> chrg
+ 0:    8 ->    8
+ 1:    8 ->  162 <- sample of interest
+ 2:    8 ->    8
+ 3:    8 ->    8
+ 4:    8 ->    8
+ 5:    8 ->    8
+ 6:    8 ->    8
+ 7:    8 ->    8
+ALGO Output
+       pedestal  ->    charge   
+ i: highpeak trg -> highpeak trg
+ 0: 00000000   0 -> 00000000   0
+ 1: 00000000   0 -> 00000010   1 <- sample of interest
+ 2: 00000000   0 -> 00000000   0
+ 3: 00000000   0 -> 00000000   0
+ 4: 00000000   0 -> 00000000   0
+ 5: 00000000   0 -> 00000000   0
+ 6: 00000000   0 -> 00000000   0
+ 7: 00000000   0 -> 00000000   0
+```
+
+On the first attempt, the algo output will probably not be configured properly.
+At UMN, we only have ROC0 connected and ROC0 gets directed into STC6 and STC7 of ECON-T1, so the algo is configured to disable STC0-5 (by leaving their thresholds at zero) and using a small threshold above the observed (encoded) STC pedestal sum of 8.
+```
+# in TRIG.ALGO
+> STATUS
+veto mask for recent history: 0x00
+thresholds (0 -> disable channel)
+  0 : 0x00
+  1 : 0x00
+  2 : 0x00
+  3 : 0x00
+  4 : 0x00
+  5 : 0x00
+  6 : 0x10
+  7 : 0x10
+algo output available? no
+```
+You can use the `TRIG.ALGO.CONFIG` command to update the history veto mask and thresholds.
 
 ## Self-Trigger on Calibration Pulse
 The firmware is unable to temporarily raise the ROC's pedestals and thresholds like the software is,
