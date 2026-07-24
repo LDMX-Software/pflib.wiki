@@ -289,8 +289,60 @@ It does this by disabling the L1A that normally follows the calib pulse command 
 
 The trigger decision now needs to be routed through the FC block, so the `roc.l1offset` and the `pipeline` need to be increased to account for this extra time. At UMN, we found adding 12 to both allowed you to observe the self-trigger calibration pulse. The `self_trigger` command in the `trig` menu allows you to test these settings until you find one that works.
 
-- pipeline: 17
-- roc.l1offset: 60
+- pipeline: 19
+- roc.l1offset: 61
+- charge-to-l1a offset: 72 (so normal charge injection without using the external trigger still works)
+
+```
+ > SELF_TRIG 
+(2026-07-24 18:25:46) [pftool.trig.cxx]  info: setting up parameters for self-trigger test
+(2026-07-24 18:25:47) [pftool.trig.cxx]  info: charge_to_l1a = 72 enable_l1a_follow = true
+(2026-07-24 18:25:47) [pftool.trig.cxx]  info: l1a_enabled = true external_l1a = false
+(2026-07-24 18:25:47) [pftool.trig.cxx]  info: event occupancy: 0
+(2026-07-24 18:25:47) [pftool.trig.cxx]  info: disabling the L1A following the charge command
+(2026-07-24 18:25:47) [pftool.trig.cxx]  info: enabling single-shot external L1A mode
+(2026-07-24 18:25:47) [pftool.trig.cxx]  info: event occupancy: 0
+L1Offset on HGCROC? [61] 
+pipeline:  [19] 
+(2026-07-24 18:25:49) [pftool.trig.cxx]  info: self-trigger count: 10518
+(2026-07-24 18:25:49) [pftool.trig.cxx]  info: event occupancy: 0
+(2026-07-24 18:25:49) [pftool.trig.cxx]  info: reset single shot and then inject a charge pulse
+(2026-07-24 18:25:49) [pftool.trig.cxx]  info: single shot fired: true
+(2026-07-24 18:25:49) [pftool.trig.cxx]  info: self-trigger count: 10519
+(2026-07-24 18:25:49) [pftool.trig.cxx]  info: event occupancy: 1
+DAQ Data
+ i:  t-1   t 
+ 0:  201  201
+ 1:  201  516
+ 2:  516  197
+ 3:  197  201
+ 4:  201  201
+ 5:  201  201
+ 6:  201  203
+ 7:  203  202
+TRG Data
+ i: stc6
+ 0:    8
+ 1:  162
+ 2:    8
+ 3:    8
+ 4:    8
+ 5:    8
+ 6:    8
+ 7:    8
+ALGO Output
+ i: highpeak trg
+ 0: 00000000   0
+ 1: 00000010   1
+ 2: 00000000   0
+ 3: 00000000   0
+ 4: 00000000   0
+ 5: 00000000   0
+ 6: 00000000   0
+ 7: 00000000   0
+```
+
+Notice that the self-trigger count and the event occupancy go up by one, but also notice how large the self-trigger count is. This is telling me the configuration of my trigger algorithm is not constrained enough and extra triggers are being sent!
 
 ## Self-Trigger Charge Injection Run
 The previous two tests temporarily apply the maximum pedestals and thresholds onto the ROC that is being studied in order to avoid triggering on normal electronics noise. In real data collection, the ROC should be pre-configured with these pedestals and thresholds.
