@@ -382,18 +382,12 @@ ALGO Output
 
 Notice that the self-trigger count and the event occupancy go up by one, but also notice how large the self-trigger count is. This is telling me the configuration of my trigger algorithm is not constrained enough and a lot of stuff is asking to be collected!
 
-## Self-Trigger Charge Injection Run
-The previous two tests temporarily apply the maximum pedestals and thresholds onto the ROC that is being studied in order to avoid triggering on normal electronics noise. In real data collection, the ROC should be pre-configured with these pedestals and thresholds.
-The pedestals (`CH_##.ADC_PEDESTAL` or use `HALFWISE_#.ADC_PEDESTAL` shortcut) are subtracted from
-the observed value within the ROC on the TRG path while the thresholds (`DIGITALHALF_#.ADC_TH`) are
-used to suppress normal fluctuations of the pedestal.
-
-The trigger algorithm settings need to be updated as well. At UMN, we have ROC0 connected and it is directed into STC6 and STC7, so all of the thresholds should be kept at 0 except for thresholds 6 and 7 which should be set to something above `0x8`. Even with these settings, the external L1A should not be left on for too long.
-
-You can then manually disable the L1A following the charge pulse command (`expert.fast_control.calib`), enable external L1As (`daq.setup.enable`) (_without_ enabling the gating!) and then attempt a charge injection run (`daq.charge`).
-Be sure to check `daq.status` after you enable external L1As to make sure the buffer didn't immediately saturate. If your ROCs are well configured (with good pedestals and thresholds that suppress normal electronics noise) and the trigger algorithm's thresholds are set high enough to only trigger on particuarly-high pulses, then the event occupancy should stay at zero.
-
-:warning: This is not well studied and should not be used for normal chip tuning. It is just a way to check the operation of the trigger algorithm.
-
 ## Self-Trigger on Cosmics
-TBD
+The previous two tests temporarily apply the maximum pedestals and thresholds onto the ROC that is being studied in order to avoid triggering on normal electronics noise. In real data collection, the ROC should be pre-configured with these pedestals and thresholds.
+The pedestals (`CH_##.ADC_PEDESTAL`) are subtracted from the observed value within the ROC on the TRG path while the thresholds (`DIGITALHALF_#.ADC_TH`) are used to suppress normal fluctuations of the pedestal. Additionally, you should use `CH_##.CHANNEL_OFF: 1` for all the ROC channels that are not being studies so they are always ignored no matter how noisy the electronics on those channels may be. An example of a ROC configuration that we use at UMN is in `config/hgcroc/umn-cosmic-init.yaml`. You should update it to align with your set up: namely which channels are actually being used and the pedestal/threshold values.
+
+Moreover, the previous two tests did not include actual SiPMs connected to the HGCROC board (we were just injecting charge on the HGCROC itself). The timing parameters above may change once the hardware configuration is changed, so if you plug in CMBs at this point, you should re-do the timing tests above to make sure things are still aligned in time. With SiPMs connected, you will need to [bias the SiPMs](https://github.com/LDMX-Software/pflib/wiki/SiPM-and-LED-Biases) and use `daq.pedestal` to get an estimate of their pedestals in-situ (biased and in the dark). If these pedestals are very different from before, consider updating the ROC parameters `CH_##.ADC_PEDESTAL` and `DIGITALHALF_#.ADC_TH` to avoid overwhelming the trigger.
+
+Once the pedestals/thresholds on the ROC have been updated, you can use the `TRIG.HISTO` menu to observe the distribution of the STC sums. The JSON written by those commands attempts to follow the [UHI Spec](https://uhi.readthedocs.io/en/latest/serialization.html#json) so they can be loaded by python plotters (for example, [`ana/plot-fw-histograms.py`](https://github.com/LDMX-Software/pflib/blob/main/ana/plot-fw-histograms.py) in this repo).
+
+[I am preparing](https://github.com/LDMX-Software/pflib/pull/453) some code to do the data collection using this real self-trigger (called `WATCH_RUN` under the `TRIG` menu). The current code as of writing is highly-specific to UMN, but it gives an idea on what to do.
