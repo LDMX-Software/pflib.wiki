@@ -9,6 +9,11 @@ The DAQ link from the HcalBackplane is connected to SFP0 and the output from the
 ## Firmware
 A small patch was necessary to the "dualtarget" ZCU firmware necessary in order to confirm that the trigger optical link clock was correctly shared with the daq optical link clock and in order to capture words from the trigger path. Make sure you are on the latest ZCU firmware listed on the [[firmware page|Firmware]].
 
+## Software
+Last updated using pflib v3.13.2
+
+# Workflow
+
 ## Check Word Rates
 Connecting via Link 0 with `pflpgbt`, you can see the "word rate" for the DAQ and TRIG links are the same (as well as the clocks).
 ```
