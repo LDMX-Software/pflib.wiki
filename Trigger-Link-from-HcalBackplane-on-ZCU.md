@@ -141,7 +141,7 @@ For example, my `DAQ.STATUS` looks like
      AXIS Enabled: false
           ECON ID: 42
   Samples per RoR: 8
-              SoI: 1
+              SoI: 2
   Event Occupancy: 0
 
    COUNT_IDLES: 0x5f371ad
@@ -210,7 +210,7 @@ BX STC0 STC1 STC2 STC3 STC4 STC5 STC6 STC7
 The `trig.timein` command can help you deduce the necessary settings of the trigger capture and charge injection so that the TRG path data is captured at the same time as the pulse is passing through it. These timing parameters depend on the hardware setup and so you will need to determine a good set of them for your test stand.
 
 At UMN, I found the following settings were reliably working well when only one sample was being captured per readout request.
-- pipeline: 5
+- pipeline: 6
 - samples_per_l1a: 8
 - presamples: 1
 - charge_to_l1a: 60
@@ -218,11 +218,11 @@ At UMN, I found the following settings were reliably working well when only one 
 
 With multi-sample enabled (`daq.config` using more than one sample per ROR), then we only need one sample per L1A for the trigger path capture.
 
-- pipeline: 6
+- pipeline: 8
 - samples_per_l1a: 1
 - presamples: 0
-- charge_to_l1a: 71
-- roc.l1offset: 60
+- charge_to_l1a: 72
+- roc.l1offset: 62
 
 A successful time-in looks like the following. The sample of interest labels the index with a `*` at the locations where the DAQ data is high above its pedestal and the TRG sum is also high and about the same amount as the difference between the pulse height and its pedestal value.
 
@@ -230,19 +230,19 @@ A successful time-in looks like the following. The sample of interest labels the
 DAQ Data
      pedestal ->  charge
  i:  t-1   t  ->  t-1   t 
- 0:  159  158 ->  157  157
-*1:  158  159 ->  157  472
- 2:  159  156 ->  472  149
- 3:  156  155 ->  149  155
- 4:  155  157 ->  155  157
- 5:  157  155 ->  157  155
- 6:  155  157 ->  155  156
- 7:  157  157 ->  156  154
+ 0:  198  202 ->  201  202
+ 1:  202  201 ->  202  203
+*2:  201  200 ->  203  515
+ 3:  200  200 ->  515  197
+ 4:  200  199 ->  197  202
+ 5:  199  197 ->  202  202
+ 6:  197  199 ->  202  202
+ 7:  199  200 ->  202  200
 TRG Data
  i:  ped -> chrg
  0:    4 ->    4 (0x004)
-*1:    4 ->  220 (0x04b)
- 2:    4 ->    4 (0x004)
+ 1:    4 ->    4 (0x004)
+*2:    4 ->  280 (0x051)
  3:    4 ->    4 (0x004)
  4:    4 ->    4 (0x004)
  5:    4 ->    4 (0x004)
@@ -252,9 +252,6 @@ TRG Data
 
 On the first attempt, the algo output will probably not be configured properly.
 At UMN, we only have ROC0 connected and ROC0 gets directed into STC6 and STC7 of ECON-T1. Moreover, we are only using channels 0-8 of ROC0 which only end up in STC6, so the algo is configured to disable all of the other STCs (by leaving their thresholds at zero) and using a small threshold above the observed STC pedestal sum of 4.
-
-> [!WARNING]
-> The thresholds are the *encoded* values of the STC sums (shown in hex in the printout earlier) and **not** the decoded values (shown in decimal outside of the parentheses). We may change this in the future, but it requires firmware development to decode the compressed STC sums for the trigger.
 
 ```
 # in TRIG.ALGO
@@ -282,19 +279,19 @@ With the algorithm configured, we then see the output of the algorithm also in t
 DAQ Data
      pedestal ->  charge
  i:  t-1   t  ->  t-1   t 
- 0:  157  157 ->  160  157
-*1:  157  157 ->  157  476
- 2:  157  157 ->  476  154
- 3:  157  157 ->  154  159
- 4:  157  158 ->  159  161
- 5:  158  159 ->  161  163
- 6:  159  159 ->  163  159
- 7:  159  157 ->  159  159
+ 0:  198  202 ->  201  202
+ 1:  202  201 ->  202  203
+*2:  201  200 ->  203  515
+ 3:  200  200 ->  515  197
+ 4:  200  199 ->  197  202
+ 5:  199  197 ->  202  202
+ 6:  197  199 ->  202  202
+ 7:  199  200 ->  202  200
 TRG Data
  i:  ped -> chrg
  0:    4 ->    4 (0x004)
-*1:    4 ->  220 (0x04b)
- 2:    4 ->    4 (0x004)
+ 1:    4 ->    4 (0x004)
+*2:    4 ->  280 (0x051)
  3:    4 ->    4 (0x004)
  4:    4 ->    4 (0x004)
  5:    4 ->    4 (0x004)
@@ -302,14 +299,15 @@ TRG Data
  7:    4 ->    4 (0x004)
 ALGO Output
  i: charge output
- 0: { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
-*1: { is_high_peak: 01000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: true, gated_trigger: true }
- 2: { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
- 3: { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
- 4: { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
- 5: { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
- 6: { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
- 7: { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
+ 0: { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+ 1: { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+*2: { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+ 3: { is_high_peak: 01000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+ 4: { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 1, gated_trigger: 1 }
+ 5: { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+ 6: { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+ 7: { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+
 ```
 
 </details>
@@ -328,8 +326,8 @@ Make sure that the DAQ buffer is empty and reset before continuing.
 
 The trigger decision now needs to be routed through the FC block, so the `roc.l1offset` and the `pipeline` need to be increased to account for this extra time. At UMN, we found adding about 12 to both allowed you to observe the self-trigger calibration pulse. The `self_trigger` command in the `trig` menu allows you to test these settings until you find one that works.
 
-- pipeline: 20
-- roc.l1offset: 73
+- pipeline: 22
+- roc.l1offset: 76
 
 ```
  > SELF_TRIG 
@@ -340,29 +338,29 @@ The trigger decision now needs to be routed through the FC block, so the `roc.l1
 (2026-07-24 18:25:47) [pftool.trig.cxx]  info: disabling the L1A following the charge command
 (2026-07-24 18:25:47) [pftool.trig.cxx]  info: enabling single-shot external L1A mode
 (2026-07-24 18:25:47) [pftool.trig.cxx]  info: event occupancy: 0
-L1Offset on HGCROC? [72] 73
-pipeline:  [20] 
-(2026-08-03 17:35:34) [pftool.trig.self_trig]  info: self-trigger count: 52155
-(2026-08-03 17:35:34) [pftool.trig.self_trig]  info: event occupancy: 0
-(2026-08-03 17:35:34) [pftool.trig.self_trig]  info: reset single shot and then inject a charge pulse
-(2026-08-03 17:35:34) [pftool.trig.self_trig]  info: single shot fired: true
-(2026-08-03 17:35:34) [pftool.trig.self_trig]  info: self-trigger count: 52156
-(2026-08-03 17:35:34) [pftool.trig.self_trig]  info: event occupancy: 1
+L1Offset on HGCROC? [74] 76
+pipeline:  [20] 22
+(2026-08-07 19:36:49) [pftool.trig.self_trig]  info: self-trigger count: 63210
+(2026-08-07 19:36:49) [pftool.trig.self_trig]  info: event occupancy: 0
+(2026-08-07 19:36:49) [pftool.trig.self_trig]  info: reset single shot and then inject a charge pulse
+(2026-08-07 19:36:49) [pftool.trig.self_trig]  info: single shot fired: true
+(2026-08-07 19:36:49) [pftool.trig.self_trig]  info: self-trigger count: 63211
+(2026-08-07 19:36:49) [pftool.trig.self_trig]  info: event occupancy: 1
 DAQ Data
  i:  t-1   t 
- 0:  158  157
- 1:  157  476
- 2:  476  151
- 3:  151  159
- 4:  159  163
- 5:  163  159
- 6:  159  159
- 7:  159  162
+ 0:  203  202
+ 1:  202  203
+ 2:  203  516
+ 3:  516  196
+ 4:  196  202
+ 5:  202  205
+ 6:  205  201
+ 7:  201  199
 TRG Data
  i: stc6
  0:    4
  1:    4
- 2:  220
+ 2:  280
  3:    4
  4:    4
  5:    4
@@ -370,14 +368,14 @@ TRG Data
  7:    4
 ALGO Output
  i: charge output
-0 : { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
-1 : { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
-2 : { is_high_peak: 01000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: true, gated_trigger: true }
-3 : { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
-4 : { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
-5 : { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
-6 : { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
-7 : { is_high_peak: 00000000, elink_valid: true, econ_tdata_dv: true, algo_trigger: false, gated_trigger: false }
+0 : { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+1 : { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+2 : { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+3 : { is_high_peak: 01000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+4 : { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 1, gated_trigger: 1 }
+5 : { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+6 : { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
+7 : { is_high_peak: 00000000, elink_valid: 1, econ_tdata_dv: 1, algo_trigger: 0, gated_trigger: 0 }
 ```
 
 Notice that the self-trigger count and the event occupancy go up by one, but also notice how large the self-trigger count is. This is telling me the configuration of my trigger algorithm is not constrained enough and a lot of stuff is asking to be collected!
@@ -390,4 +388,4 @@ Moreover, the previous two tests did not include actual SiPMs connected to the H
 
 Once the pedestals/thresholds on the ROC have been updated, you can use the `TRIG.HISTO` menu to observe the distribution of the STC sums. The JSON written by those commands attempts to follow the [UHI Spec](https://uhi.readthedocs.io/en/latest/serialization.html#json) so they can be loaded by python plotters (for example, [`ana/plot-fw-histograms.py`](https://github.com/LDMX-Software/pflib/blob/main/ana/plot-fw-histograms.py) in this repo).
 
-[I am preparing](https://github.com/LDMX-Software/pflib/pull/453) some code to do the data collection using this real self-trigger (called `WATCH_RUN` under the `TRIG` menu). The current code as of writing is highly-specific to UMN, but it gives an idea on what to do.
+You can do a cosmic run of data collection by "watching" the self-trigger and reading out an event whenever it says to read out the event. The `TRIG.WATCH_RUN` command does this after letting you select which ROC and which channels on that ROC should be written out. **Remember**, the software is only watching ECON-T1, so the current version of pflib (v3.14) will only be able to collect cosmics data from ROC0 or ROC1.
