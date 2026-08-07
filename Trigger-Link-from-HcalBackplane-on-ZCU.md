@@ -388,4 +388,14 @@ Moreover, the previous two tests did not include actual SiPMs connected to the H
 
 Once the pedestals/thresholds on the ROC have been updated, you can use the `TRIG.HISTO` menu to observe the distribution of the STC sums. The JSON written by those commands attempts to follow the [UHI Spec](https://uhi.readthedocs.io/en/latest/serialization.html#json) so they can be loaded by python plotters (for example, [`ana/plot-fw-histograms.py`](https://github.com/LDMX-Software/pflib/blob/main/ana/plot-fw-histograms.py) in this repo).
 
-You can do a cosmic run of data collection by "watching" the self-trigger and reading out an event whenever it says to read out the event. The `TRIG.WATCH_RUN` command does this after letting you select which ROC and which channels on that ROC should be written out. **Remember**, the software is only watching ECON-T1, so the current version of pflib (v3.14) will only be able to collect cosmics data from ROC0 or ROC1.
+Here is a plot showing the live firmware histogram of the "high peak" for STC6. A "high peak" is the 3-BX rolling sum of the STC that is higher than rolling sums in adjacent BX (hence "peak") and is above the trigger threshold (hence "high"). The trigger threshold is drawn in gray. This plot was made with the linked script above and the arguments `path/to/hist.json --stc 6 --trigger-th 4`.
+ 
+<img width="50%" alt="fwhist-dump-highpeak-2026-08-07-195313" src="https://github.com/user-attachments/assets/6aafe185-110a-4744-9452-caf7b5b99adf" />
+
+You can do a cosmic run of data collection by "watching" the self-trigger and reading out an event whenever it says to read out the event. The `TRIG.WATCH_RUN` command does this after letting you select which ROC and which channels on that ROC should be written out. **Remember**, the software is only watching ECON-T1, so the current version of pflib (v3.14) will only be able to collect cosmics data from ROC0 or ROC1. Below is an example event "visualization" for the quadbar located at UMN. I'm using a specialized script [`umn_darkroom.py`](https://codeberg.org/tomeichlersmith/ldmx-hgcroc-ana-dump/src/branch/main/umn_darkroom.py) since it contains details specific to the UMN setup like geometry (which channels are connected to which bars/ends) and electronics (the pedestal values to subtract from the observed ADC).
+
+<img width="50%" alt="event-view" src="https://github.com/user-attachments/assets/972b82c9-d5dd-4416-b3ad-c74416ea734c" />
+
+A few features to look for to confirm that these are cosmic-like events:
+- The samples form a pulse shape. A non-pulse shape (like uniformly-high or uniformly-low) would indicate that we collected some kind of noise (either electronic or light leak).
+- The pulse appears in both ends of a bar.
