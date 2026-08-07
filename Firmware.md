@@ -94,6 +94,11 @@ Original, able to do basic Slow Control motions with an HcalBackplane
 ## dualtarget-zcu102
 This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal Single Module Motherboard (SMM).
 
+### dualtarget-zcu102-20260807_141018-9f7b783e
+- decode STC sums using a LUT configurable by software
+- sum 3 adjacent BX to get an amplitude per STC, do peak finding and application of trigger threshold on this sum
+- 2 more blocks of firmware histograms (raw stream of decoded STC sums, peaks that are causing a trigger)
+
 ### dualtarget-zcu102-20260803_103816-dabe35bd
 - same functionalities as previous version but built off a commit without local changes fixing a syntax error
 
