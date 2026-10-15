@@ -41,3 +41,38 @@ DAQ.SETUP.CONFIG
 Samples/ROR 1 # How many Readout Requests are used for one puls
 ```
 Because Multisampling is currently not working, using Singlesamling with `1 Samples/RoR` is the best option
+
+If one uses .yaml files like board_reset.yaml to go through all the steps described on this page here, one can use the following for the file:
+
+```
+ROC
+HARDRESET
+SOFTRESET
+EXIT
+EXPERT
+ELINKS
+AUTO
+Y
+EXIT
+EXIT
+ROC
+RUNMODE
+Y
+EXIT
+DAQ
+SETUP
+STANDARD
+CONFIG
+
+
+1
+
+EXIT
+EXIT
+TRIG
+SETUP
+4
+
+
+EXIT
+```
