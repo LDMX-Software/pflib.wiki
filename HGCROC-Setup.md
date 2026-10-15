@@ -23,3 +23,21 @@ ROC.RUNMODE # only needed for pflib v3.3.0 and before
 - informs HGCROC we are entering running mode and sets its L1OFFSET
 - needs to be done after a hard reset of the HGCROC (`ROC.HARDRESET`) or after the elinks are aligned
 - must be done before any data collection can be taken place
+
+## Additional Setup for pflib v3.13.0 and newer
+Due to the fact, that the L1OFFSET is shifted, one will not see a pulse in charge injection mode (CHARGE-TIMESCAN) anymore between bx 0 and 4.
+To prevent this, the Offset has to be changed with: 
+```
+TRIG.SETUP
+4 # for the correct L1OFFSET
+```
+This has to be selected after `DAQ.SETUP.STANDARD`, to make sure, the new L1OFFSET value is applied. Otherwise the value in the `STANDARD` configuration (L1OFFSET = 8) will be applied for the board
+
+Another setup can be changed in order to switch on or off Multisampling:
+```
+DAQ.SETUP.CONFIG
+# use the default for this line
+# default here as well
+Samples/ROR 1 # How many Readout Requests are used for one puls
+```
+Because Multisampling is currently not working, using Singlesamling with `1 Samples/RoR` is the best option
