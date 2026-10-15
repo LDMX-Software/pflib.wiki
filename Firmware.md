@@ -144,6 +144,9 @@ HGCROC via the Hcal backplane board and its lpGBTs.
 ## hcal-zcu102
 For the ZCU and focused on fiberless connections where the HGCROC Board is connected directly to the ZCU.
 
+### hcal-zcu102-20261015_140801-8f131b1f
+Patched handling of buffer and fast commands to enable multi-sampling.
+
 ### hcal-zcu102-20250529_120007-10dbd92
 Patched an issue with the data alignment causing nibbles of data to be shuffled within a word.
 
