@@ -113,7 +113,7 @@ This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal 
 - patched up trigger data capture block
 - inclusion of basic any-high-peak trigger algorithm
 - inclusion of firmware histogram block
-- second `trigpath-1` block for potential access to ECON-T2 of HcalBackplane (untested)
+- second `trigpath-1` block for potential access to trig LpGBT connected to other pair of SFP (untested)
 
 ### dualtarget-zcu102-20260624_151622-d51056fa
 - latest build of same commit, unsure if there were uncommitted fixes to this build
