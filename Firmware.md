@@ -94,6 +94,10 @@ Original, able to do basic Slow Control motions with an HcalBackplane
 ## dualtarget-zcu102
 This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal Single Module Motherboard (SMM).
 
+### dualtarget-zcu102-20261015_144517-8f131b1f
+- refactor structure and clock domain of blocks intending to be shared with APx
+- add trigpath support for second ECON-T2 within the decoding, firmware histograms, and trigger decision
+
 ### dualtarget-zcu102-20260819_091245-a1455424
 - completely isolate trigger path to mimic final system where trig and data paths live on different chips
 - requires small but very important change to software to function, requires v3.14.1 of pflib
