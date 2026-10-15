@@ -6,6 +6,7 @@ Setup the ROC: `cd pflib/build/`, then `./pftool ../config/pftool/config_name.ya
 
 `DAQ.SETUP.STANDARD`
 `EXPERT.ELINKS.AUTO`
+For pflib version v3.13.0 and newer see https://github.com/LDMX-Software/pflib/wiki/HGCROC-Setup#additional-setup-for-pflib-v3130-and-newer due to the change of the L1OFFSET.
 
 Now you're ready to calibrate the H2GCROC. When running the following scripts, if asked whether or not to save the settings to the ROC, chose YES.
 
