@@ -36,11 +36,11 @@ This has to be selected after `DAQ.SETUP.STANDARD`, to make sure, the new L1OFFS
 Another setup can be changed in order to switch on or off Multisampling:
 ```
 DAQ.SETUP.CONFIG
-# use the default for this line
-# default here as well
+# use the default for "Contributor id for data" this line
+# default for "ECON ID" as well
 Samples/ROR 1 # How many Readout Requests are used for one puls
 ```
-Because Multisampling is currently not working, using Singlesamling with `1 Samples/RoR` is the best option
+Because Multisampling is currently not working, using Singlesamling with `1 Samples/ROR` is the best option
 
 If one uses .yaml files like board_reset.yaml to go through all the steps described on this page here, one can use the following for the file:
 
