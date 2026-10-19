@@ -1,4 +1,4 @@
-Since the ZCU is low powered, I don't want to be doing things that are unnecessary there (because its slow and I'm worried about disk space). For this reason, I do all of my analysis are large-scale refactoring on a different computer - called `dev` in these notes. I will refer to the ZCU102 connected to the HGCROC as `zcu` in these notes.
+Since the ZCU is low powered, I don't want to be doing things that are unnecessary there (because its slow and I'm worried about disk space). For this reason, I do all of my analysis and large-scale refactoring on a different computer - called `dev` in these notes. I will refer to the ZCU102 connected to the HGCROC as `zcu` in these notes.
 
 ## Connecting
 
