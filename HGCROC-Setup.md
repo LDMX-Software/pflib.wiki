@@ -76,3 +76,27 @@ SETUP
 
 EXIT
 ```
+
+## TOT and TOA Scan - Setup
+For TOT and TOA Scans make sure, TOA and TOT are switched on. Currently it seems like, the standard config is switching it off.
+Anyway, if needed, one can switch it on for the scans with:
+```
+ROC
+POKE
+GLOBALANALOG_0
+ON_TOA
+1
+POKE
+GLOBALANALOG_0
+ON_TOT
+1
+POKE
+GLOBALANALOG_1
+ON_TOA
+1
+POKE
+GLOBALANALOG_1
+ON_TOT
+1
+```
+Switching it off needs only a 0 instead of a 1.
