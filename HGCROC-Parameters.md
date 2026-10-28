@@ -56,4 +56,33 @@ RF             # the parameter you want to change
 10             # The new value for it
 ```
 
+The decimal input number, e.g. the 10 in this example for Rf, has to be transformed into binary (1010) to get the actual value.
+With the lookup-table in the data sheet, one knows the physical value of the capacitor by adding the values together. These are just capacitors parallel to each other. The resistors are in parallel to each other as well, so in this case, the reciprocal of the total resistor is the sum of the single resistors out of the lookup table:
 
+| Parameter | <3> | <2> | <1> | <0> | unit |
+| --------- | --- | --- | --- | --- | --- |
+| SW_RF | 25 | 50 | 66.66 | 100 | kΩ |
+| SW_CF | 400 | 200 | 100 | 50 | fF |
+| SW_CF_COMP | 400 | 200 | 100 | 50 | fF |
+| SW_CD | - | 20 | 10 | 5 | pF |
+
+E.g. for the capacitor, the value 10 stands in binary for 1010, which means (1 * 400 + 0 * 200 + 1 * 100 + 0 * 50) fF = 500 fF
+
+The resistor is 1/R = (1/400 + 1/200) 1/kΩ = 3/400 1/kΩ, which means R = 133.33 kΩ
+
+The default (and currenty used standard values are:
+* Cd = 2 (10 pF)
+* Cf = 10 (500 fF)
+* Cf_comp = 10 (500 fF)
+* Rf = 8 (25 kΩ)
+
+## Feedback resistor Rf
+
+
+## Feedback capacitor (Cf and Cf_comp)
+
+
+## Capacitor before the Pre-Amp (Cd)
+
+
+# TOT and TOA parameters
