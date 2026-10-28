@@ -69,7 +69,7 @@ subsystem.Bittware.FcReceiver.FcMini.FcTxLogic.FcState.setDisp('IDLE')
 Once the clocks are all set, you can move on to optical link setup.
 
 ## Optical Link Set Up
-If available (see PR [480](https://github.com/LDMX-Software/pflib/pull/480)), you can use `pfinit-opto-fiber` to do this procedure and configuring the lpGBTs in a more automated fashion using a pftool configuration YAML file. Make sure to wait ~10s after powering on the front-end before continuing with the initialization to give time for the lpGBT to find lock and the rate measurement to stabilize.
+If available (see PR [480](https://github.com/LDMX-Software/pflib/pull/480)), you can use `pfinit-opto-fiber` to do this procedure and configuring the lpGBTs in a more automated fashion using a pftool configuration YAML file. Make sure to wait ~10s after powering on the front-end before continuing with the initialization to give time for the lpGBT to find lock and the rate measurement to stabilize. If successful, you can skip to opening `pftool` with the same configuration(s).
 
 See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup) for the details, but in short:
 
@@ -118,10 +118,10 @@ In `pftool`, `ECON.STATUS` does many I2C transactions showing that slow control 
 - put `ECON` and `ROC` that you want to align into run mode
 - load an `econd_init` file onto the `ECON`
   - **Note**: The init file you `LOAD` needs to have the channels that correspond to the ROC that is plugged in enabled in two places `ERX.N_ENABLE` and `ROCDAQCTRL.GLOBAL_ACTIVE_ERXS` (bit mask of enabled channels) as well as some other parameters that are in the `config/econ` examples.
-- `TASKS.PHASE_WORD_ALIGN` with chosen ROC, ECON
+- `TASKS.SETUP.PHASE_WORD_ALIGN` with chosen ROC, ECON
   - This aligns the ROC and the ECON
   - should see `Successful header match in Snapshot:`
-- `TASKS.ALIGN_ECON_LPGBT` with chosen ECON
+- `TASKS.SETUP.ALIGN_ECON_LPGBT` with chosen ECON
   - This aligns the ECON and the lpGBT and assumes the init file you loaded earlier sets `FORMATTERBUFFER.GLOBAL_IDLE_PATTERN = 0x1277cc`
   - Should do bit alignment (see `LOCKED`) and then see `Found alignment at N`
 
