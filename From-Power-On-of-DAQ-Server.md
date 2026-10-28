@@ -69,6 +69,8 @@ subsystem.Bittware.FcReceiver.FcMini.FcTxLogic.FcState.setDisp('IDLE')
 Once the clocks are all set, you can move on to optical link setup.
 
 ## Optical Link Set Up
+If available (see PR [480](https://github.com/LDMX-Software/pflib/pull/480)), you can use `pfinit-opto-fiber` to do this procedure and configuring the lpGBTs in a more automated fashion using a pftool configuration YAML file. Make sure to wait ~10s after powering on the front-end before continuing with the initialization to give time for the lpGBT to find lock and the rate measurement to stabilize.
+
 See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup) for the details, but in short:
 
 
