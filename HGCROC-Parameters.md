@@ -44,7 +44,7 @@ RF      # Feedback resistor of Pre-Amp
 as shown in the following circuit diagram (page 8, H2GCROC3 Datasheet):
 
 
-<img width="1114" height="681" alt="PASchaltung" src="https://github.com/user-attachments/assets/927281cd-edaf-454c-9a14-ca94e3f5f393" />
+<img width="222" height="136" alt="PASchaltung" src="https://github.com/user-attachments/assets/927281cd-edaf-454c-9a14-ca94e3f5f393" />
 
 
 To change one of this parameters, one has to type in:
@@ -70,19 +70,39 @@ E.g. for the capacitor, the value 10 stands in binary for 1010, which means (1 *
 
 The resistor is 1/R = (1/400 + 1/200) 1/kΩ = 3/400 1/kΩ, which means R = 133.33 kΩ
 
-The default (and currenty used standard values are:
+The default (and currenty used standard) values are:
 * Cd = 2 (10 pF)
 * Cf = 10 (500 fF)
 * Cf_comp = 10 (500 fF)
 * Rf = 8 (25 kΩ)
 
+In the next chapters, there are a few examples for the change of the parameters based on the pulse of a charge injection scan with the following conditions:
+* channel 17
+* CALIB 128
+* pflib version v3.14.3
+
 ## Feedback resistor Rf
+This takes an important roll together with Cf and Cf_comp, to get a good decay constant of around 10 ns.
+Here are a few examples of different Rf values with the other parameters still by default.
+
+<img width="255" height="164" alt="R_f" src="https://github.com/user-attachments/assets/3a327083-146b-4e32-aedd-5d63e7100ee5" />
 
 
 ## Feedback capacitor (Cf and Cf_comp)
+The Cf_comp is connected differently than the Cf to improve preamplifier stability. Cf and Cf_comp are considered to be parallel to each other. They are providing the gain of the preamplifier.
+This two parameters together with Rf are responsible for the timing parameter t = Rf * (Cf + Cf_comp).
+Changing the timing parameter by changing the capacitors looks like:
+<img width="255" height="164" alt="TimingCfandCfcomp" src="https://github.com/user-attachments/assets/58a39826-a08c-4eb0-ab79-2283296d0389" />
+
+
+Letting the timing constant at the default value of 25 ns and just playing around the parameters shows the following behaviour of pulse shapes:
+<img width="255" height="164" alt="TimingconstantNew" src="https://github.com/user-attachments/assets/3b8a0500-5b7d-4a1e-9022-b4c887fbfc92" />
 
 
 ## Capacitor before the Pre-Amp (Cd)
+This capacitor influences the linearity of the Time over Threshold measurement. A few examples of this 3-bit parameter can be seen in the following plot:
+
+<img width="356" height="236" alt="TOT_linearity_channel_17" src="https://github.com/user-attachments/assets/68336ed2-921f-48be-9305-50ceedad73bc" />
 
 
 # TOT and TOA parameters
