@@ -92,6 +92,7 @@ Here are a few examples of different Rf values with the other parameters still b
 The Cf_comp is connected differently than the Cf to improve preamplifier stability. Cf and Cf_comp are considered to be parallel to each other. They are providing the gain of the preamplifier.
 This two parameters together with Rf are responsible for the timing parameter t = Rf * (Cf + Cf_comp).
 Changing the timing parameter by changing the capacitors looks like:
+
 <img width="255" height="164" alt="TimingCfandCfcomp" src="https://github.com/user-attachments/assets/58a39826-a08c-4eb0-ab79-2283296d0389" />
 
 
@@ -106,3 +107,29 @@ This capacitor influences the linearity of the Time over Threshold measurement. 
 
 
 # TOT and TOA parameters
+If TOT or TOA measurement is not working properly, one can check the TOA_VREF to be higher than the pedestals. Otherwise TOA and TOT measurements cannot be triggered. Sometimes it can happen, that the TOA_VREF is just too low. To check the value:
+```
+ROC.PAGE
+REFERENCEVOLTAGE_0 # or _1
+```
+To change the threshold for the TOA and the TOT measurement, one can change it by hand with
+
+```
+ROC.POKE
+REFERENCEVOLTAGE_0 # or _1
+TOT_VREF           # This is the threshold for the TOT measurement
+432                # The new value for it
+```
+
+Or in the same way for TOA:
+```
+ROC.POKE
+REFERENCEVOLTAGE_0 # or _1
+TOA_VREF           # This is the threshold for the TOA measurement
+175                # The new value for it
+```
+
+In principle, one don't need to do it by hand with a good scan:
+```
+TASKS.TOT_SCAN # or TOA_SCAN
+```
