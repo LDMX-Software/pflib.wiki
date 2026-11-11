@@ -1,6 +1,3 @@
-- have done this in `pflpgbt` often
-- included in `pftool` (and fixed) by https://github.com/LDMX-Software/pflib/pull/295
-
 To get the optical link to be `READY`, the general setup cycle is
 
 1. Power off front-end (or disconnect fiber)
@@ -104,6 +101,11 @@ Applied standard HCAL DAQ configuration
 Applied standard HCAL DAQ configuration
 Applied standard HCAL TRIG configuration
 ```
+
+After configuring the lpGBTs, you can then attempt to lock to the trigger optical fiber.
+- do **not** do `opto.reset` since that affects all of the fibers
+- use `opto.choose` to select the `TRG` fiber and then do `opto.linktrick`
+- `opto.fullstatus` should then show READY `1` and a good `LINK_WORD`, `LINK_ERROR`
 
 And then I could launch `pftool` and talk to the ECON (shown by setting `RUNMODE`):
 ```
