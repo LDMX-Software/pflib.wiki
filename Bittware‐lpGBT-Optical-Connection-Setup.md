@@ -4,7 +4,7 @@
 To get the optical link to be `READY`, the general setup cycle is
 
 1. Power off front-end (or disconnect fiber)
-2. Run `OPTO.RESET`
+2. Run `OPTO.RESET` (on **all** links -- Hcal only has one link, but Ecal has up to four)
 3. Check `OPTO.FULLSTATUS`
     - should see `BUFFBYPASS_DONE` is `1`
     - clocks look good except `LINK_ERROR` and `LINK_WORD` are both zero
@@ -47,17 +47,17 @@ Optical rates:
  > FULLSTATUS 
 Polarity -- TX: 0  RX: 0
 Optical status:
-  BUFFBYPASS_DONE      : 0x0001
-  BUFFBYPASS_ERROR     : 0x0000
+  BUFFBYPASS_DONE      : 0x0001 # should be 1, if not need a RESET with frontend off
+  BUFFBYPASS_ERROR     : 0x0000 # should be 0, if not need a RESET with frontend off
   CDR_STABLE           : 0x0001
-  READY                : 0x0001
+  READY                : 0x0001 # should be 1, if not frontend needs to be powered on
   RX_RESETDONE         : 0x0001
   TX_RESETDONE         : 0x0001
 Optical rates:
-  BX_CLK               : 37.143 MHz (0x9117)
-  LCLS2_CLK            : 185.718 MHz (0x2d576)
-  LINK_ERROR           : 0.000 MHz (0x0000)
-  LINK_WORD            : 37.143 MHz (0x0000)
+  BX_CLK               : 37.143 MHz (0x9117)   # very stable, go back to "FcMini" settings if bad
+  LCLS2_CLK            : 185.718 MHz (0x2d576) # very stable, should be this number
+  LINK_ERROR           : 0.000 MHz (0x0000)    # should be zero, if not maybe misconnected
+  LINK_WORD            : 37.143 MHz (0x0000)   # should be BX_CLK
   REF_CLK              : 297.149 MHz (0x488bd)
   RX-LINK              : 297.149 MHz (0x488bd)
   S_AXI_ACLK           : 125.000 MHz (0x1e848)
@@ -86,7 +86,7 @@ Optical rates:
   TX_CLK               : 0.000 MHz (0x0000)
 ```
 
-## After `READY 1`
+## After `READY 1`: Configure lpGBTs
 If see `READY` is `0x0001`, then attempt to read from the device.
 `I2C.SCAN` does a bunch of back-and-forth, so its a good test.
 If you see `--` and numbers instead of `??`, then it was able to do a scan.
