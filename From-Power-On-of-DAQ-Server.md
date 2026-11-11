@@ -69,46 +69,13 @@ subsystem.Bittware.FcReceiver.FcMini.FcTxLogic.FcState.setDisp('IDLE')
 Once the clocks are all set, you can move on to optical link setup.
 
 ## Optical Link Set Up
-If available (see PR [480](https://github.com/LDMX-Software/pflib/pull/480)), you can use `pfinit-opto-fiber` to do this procedure and configuring the lpGBTs in a more automated fashion using a pftool configuration YAML file. Make sure to wait ~10s after powering on the front-end before continuing with the initialization to give time for the lpGBT to find lock and the rate measurement to stabilize. If successful, you can skip to opening `pftool` with the same configuration(s).
-
-See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup) for the details, but in short:
-
-
-1. Power off front-end (or disconnect fiber)
-2. Run `OPTO.RESET` (on **all** links -- Hcal only has one link, but Ecal has three)
-3. Check `OPTO.FULLSTATUS` (on **all** links -- Hcal only has one link, but Ecal has three)
-    - should see `BUFFBYPASS_DONE` is `1`
-    - clocks look good except `LINK_ERROR` and `LINK_WORD` are both zero
-4. Re-power front-end (or re-connect fiber)
-5. Check `OPTO.FULLSTATUS` (on **all** links -- Hcal only has one link, but Ecal has three)
-    - should see `READY` is `1`
-    - `LINK_WORD` matching `BX_CLK`
-    - `LINK_ERROR` is still zero
-    - :spiral_notepad: For the ZCU, you will probably need to do a `LINKTRICK` at this point before `FULLSTATUS` looks good.
-
-### A Good OPTO.FULLSTATUS
+Since v3.15.0 of pflib, you can use `pfinit-opto-fiber` to obtain optical link lock and configure the lpGBTs using a pftool configuration YAML file as input. For example
 ```
-Polarity -- TX: 0  RX: 0
-Optical status:
-  BUFFBYPASS_DONE      : 0x0001 # should be 1, if not need a RESET with frontend off
-  BUFFBYPASS_ERROR     : 0x0000 # should be 0, if not need a RESET with frontend off
-  CDR_STABLE           : 0x0001
-  READY                : 0x0001 # should be 1, if not frontend needs to be powered on
-  RX_RESETDONE         : 0x0001
-  TX_RESETDONE         : 0x0001
-Optical rates:
-  BX_CLK               : 37.143 MHz (0x9117)   # also very stable, go back to "FcMini" settings if bad
-  LCLS2_CLK            : 185.718 MHz (0x2d576) # very stable, should be this number
-  LINK_ERROR           : 0.000 MHz (0x0000)    # should be zero, if not maybe misconnected
-  LINK_WORD            : 37.143 MHz (0x9117)   # should be BX_CLK
-  REF_CLK              : 297.149 MHz (0x488bd)
-  RX-LINK              : 297.149 MHz (0x488bd)
-  S_AXI_ACLK           : 125.000 MHz (0x1e848)
-  TX_CLK               : 297.149 MHz (0x488bd)
+./build/pfinit-opto-fiber config/pftool/hcal-backplane-esa.yaml
 ```
+You can provide more than one YAML file and the initialization will be applied to all of them.
 
-## Configure lpGBTs
-This is done in `pftool` when the HcalBackplane or EcalSMM target is being constructed; however, as previously observe, it may fail. If you see the "failure to apply configuration" warning when opening `pftool`, go into `OPTO` and double check that `FULLSTATUS` looks good. If it does, just close and re-open `pftool` once or twice more.
+See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup) for the details if something is going wrong and you need to do it manually.
 
 ## Test Talk to Boards
 In `pftool`, `ECON.STATUS` does many I2C transactions showing that slow control with the ECON is functional. You can do `ROC.PAGE` to look at parameters of the ROC and `ROC.RUNMODE` to test if you can set parameters.
