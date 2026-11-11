@@ -75,7 +75,7 @@ Since v3.15.0 of pflib, you can use `pfinit-opto-fiber` to obtain optical link l
 ```
 You can provide more than one YAML file and the initialization will be applied to all of them.
 
-See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/Bittware%E2%80%90lpGBT-Optical-Connection-Setup) for the details if something is going wrong and you need to do it manually.
+See [the full wiki page](https://github.com/LDMX-Software/pflib/wiki/lpGBT-Optical-Connection-Setup) for the details if something is going wrong and you need to do it manually.
 
 ## Test Talk to Boards
 In `pftool`, `ECON.STATUS` does many I2C transactions showing that slow control with the ECON is functional. You can do `ROC.PAGE` to look at parameters of the ROC and `ROC.RUNMODE` to test if you can set parameters.
