@@ -48,17 +48,15 @@ Then in one terminal go to:
 cd /u1/ldmx/mpod_control
 ```
 and run:
-# I still dont have access ti this
+groups ldmx needed for this:
 ```bash
 python3 mpod_control.py disable lv-ecal.json 
 sleep 60
 ```
-this is the same as /hcal-ps-control.py that is used later
-
-
 
 
 ### ===== 2. pfinit all four layers on ECal =====
+
 This is similar to: ./build/pfinit-opto-fiber config/pftool/hcal-backplane-esa.yaml
 
 
@@ -111,12 +109,12 @@ Now you can go back to your original terminal
 ##### calibration set
 ##### align
 ##### pedestal check 
-
+##### L2
 pftool stays at its menu when the script ends: type EXIT (or Ctrl-D) to leave.
 L1 runs without ROC2 (and ROC5): config l1-roc0134, ECON-D eRx 0-3 off (10-Nov)
 
-A short summary how pftool works. You start the pftool by `./build/pftool` and `-s`
-# Q `-s`
+A short summary how pftool works. You start the pftool by `./build/pftool` and `-s` means run the script that follows.
+
 Then follows the commands that are used for the different tasks, like thwe hard reset, calibration and so on. You also have to provide configuration files for the different boards, here the configuration is based on whats happening when the bias voltage is st to 100 V. `config/pftool/ecal-smm-esa-l2-100v.yaml` which usies this calibration file `/2026-11-03-100V.yaml`which looks like something like:
 ```yaml
 base: config/hgcroc/ecal-hdfull-cms-mmts.yaml
@@ -164,7 +162,6 @@ Events 100
 ./build/pftool -s scripts/check-pedestal.pfl config/pftool/ecal-smm-esa-l2-100v.yaml | tee $LOG/l2.log
 ```
 
-
 #### L3 ####
 Same as for L2
 Uses this file: config/calib/ecal-smm-esa-l3/2026-11-03-100V-roc023.yaml
@@ -195,8 +192,8 @@ Currently not updated
 #### ===== 4. Wait 60 s =====
 Check all three again (L1 often loses sync after a minute)  
 Note that L0 still not included
-# Q 
-Dont understand why though!
+
+It's not clear if this is still needed.
 ```bash
 sleep 60
 ./build/pftool -s scripts/check-pedestal.pfl config/pftool/l1-roc0134-ecal-smm-esa-100v.yaml
@@ -233,8 +230,6 @@ screen -dmS ecal-holdguard bash -c "python3 iv_guard.py $H.log --channels u302 u
 Watch it live (Ctrl-C only stops watching, not the ramp):
 tail -f $H.log
 
-# Q ?????
-# Done after ~6 min: three RESULT lines (tens of nA) and "holding 100 V"
 
 
 #####################################################
@@ -261,7 +256,7 @@ python3 hcal-ps-control.py --name lv --output off
 python3 hcal-ps-control.py --name hv --read   # must be OFF before an LV cycle
 python3 hcal-ps-control.py --name lv --read   # must be OFF before an LV cycle
 ```
-If you  would like to exytact the output from the output such one can automatize thsi.
+If you  would like to extract the output from the output such one can automatize thsi.
 ```bash
 state=$(python3 hcal-ps-control.py --name lv --read | awk ...)
 ```
@@ -293,8 +288,15 @@ grep -q 'error: board not achieving optical link lock' "$LOG/pfinit-hcal.log" &&
 ##### In first terminal
 Switch the LV on as soon as it says "waiting", in a second terminal:
 ```bash
-python3 hcal-ps-control.py --name lv --output on
+printf 'y\n' | python3 hcal-ps-control.py --name lv --output on
 ```
+Problems can occure, then one only needs to repeat point 6.b and 6.c but first turn the low voltage off and wait.
+```bash
+printf 'y\n' | python3 hcal-ps-control.py --name lv --output off
+sleep 10
+```
+and then repeat 6.a and 6.b
+
 #### 6.d
 ##### In second terminal
 HCal SiPM bias: INIT (DACs to 0, 4.096 V ref) then all 16 SiPM ports to 3600, boards 0, 1, 2, 3
@@ -412,16 +414,98 @@ masks, applies it and prints the kept channels per event of a 1000-event check (
 bash /u1/ldmx/esa26-runs/tools/zs-ecal.sh l2      # T = 5, masks tools/zs/masks-l2.yaml
 bash /u1/ldmx/esa26-runs/tools/zs-ecal.sh l3      # T = 5, masks-l3.yaml
 bash /u1/ldmx/esa26-runs/tools/zs-ecal.sh l1      # T = 6 (ROC0/3) / 5 (ROC1/4), masks-l1.yaml
-
+```
+##### 10.b
+```bash
 bash /u1/ldmx/esa26-runs/tools/zs-hcal.sh         # c = pedestal + 10, 48 unmapped inputs masked
 # back to pass-through: same scripts with "pt", e.g. bash /u1/ldmx/esa26-runs/tools/zs-ecal.sh l2 pt
 ```
+An easy read variant of zs-hcal.sh
+```bash
+#!/bin/bash
+# Run with HCal HV on, before prep.sh.
+# Usage: zs-hcal.sh [pt] — "pt" restores pass-through mode.
+
+OUT=/u1/ldmx/esa26-runs/logs-$(date +%Y%m%d)-zs
+HC=config/pftool/hcal-backplane-esa.yaml
+mkdir -p "$OUT"
+
+pgrep -f '[r]un_headless.py' >/dev/null && exit 1
+pgrep -x pftool >/dev/null && exit 1
+
+cd /u1/ldmx/pflib
+source /u1/ldmx/miniforge3/etc/profile.d/conda.sh && conda activate ldmx-env-base
+
+setzs() {
+  printf 'TASKS\nSET_ZS_THRESHOLDS\nYAML\n%s\nEXIT\n' "$1"
+}
+
+# If arguemnt "pt" is provided which its not in this example
+if [ "$1" = pt ]; then
+  {
+    setzs config/esa26/hcal-zs-defaults.yaml
+    printf 'EXIT\n'
+  } > "$OUT/pt-hcal.pfl"
+
+  ./build/pftool -s "$OUT/pt-hcal.pfl" "$HC" \
+    </dev/null > "$OUT/pt-hcal.log" 2>&1
+  exit 0
+fi
+
+# Collect a 1000-event pass-through pedestal sample.
+# It first produces a file hcal-pt.csv and then the file is 
+# moved and renamed
+./build/pftool -s scripts/esa26/zs-hcal-pt.pfl "$HC" \
+  </dev/null > "$OUT/ped-hcal.log" 2>&1
+mv -f hcal-pt.csv "$OUT/ped-hcal.csv"
+
+# Generate thresholds at pedestal + 10 ADC; discard the generator's summary line.
+python3 scripts/esa26/hcal_zs_yaml.py \
+  "$OUT/ped-hcal.csv" 10 "$OUT/zs-hcal.yaml" >/dev/null
+
+# Apply the thresholds and collect a 1000-event check run.
+{
+  setzs "$OUT/zs-hcal.yaml"
+  cat <<'EOF'
+DAQ
+RESET
+SETUP
+FORMAT
+CONFIG
+
+
+
+
+DISABLE
+ENABLE
+N
+N
+EXIT
+PEDESTAL
+1000
+
+zs-hcal-check
+Y
+SETUP
+DISABLE
+EXIT
+EXIT
+EXIT
+EOF
+} > "$OUT/zs-hcal.pfl"
+
+./build/pftool -s "$OUT/zs-hcal.pfl" "$HC" \
+  </dev/null > "$OUT/zs-hcal.log" 2>&1
+mv -f zs-hcal-check.csv "$OUT/zs-hcal-check.csv"
+```
+
 If a pedestal capture shows many EBO / bad-link lines, the layer is not aligned: fix it first (step 4 / HCal step A), then rerun its ZS.
 Outputs: /u1/ldmx/esa26-runs/logs-YYYYMMDD-zs.
 
 # Pedestals at HV, readout prep, test run
 
-THIS IS NOT CLEAR AT ALL TO ME
+THIS IS NOT CLEAR
+And you also need ldmx access
 ```bash
 # ===== 0. Setup (if this is a new terminal) =====
 cd /u1/ldmx/pflib
@@ -432,9 +516,8 @@ LOG=/u1/ldmx/esa26-runs/logs-$(date +%Y%m%d); mkdir -p $LOG
 grep -E "RESULT|holding" $(ls -t /u1/ldmx/esa26-runs/hv/hold-*.log | grep -v guard | head -1)
 ```
 
-#### ===== 1. =====
-Pedestals at 100 V (type EXIT after each) 
-ECal 0 is missing!!!!
+#### ===== 11. =====
+NOT CLEAR WHY THIS IS NEEDED
 ```bash
 ./build/pftool -s scripts/check-pedestal.pfl config/pftool/l1-roc0134-ecal-smm-esa-100v.yaml | tee $LOG/hv-l1.log
 ./build/pftool -s scripts/check-pedestal.pfl config/pftool/ecal-smm-esa-l2-100v.yaml | tee $LOG/hv-l2.log
@@ -448,18 +531,17 @@ grep "median offset" $LOG/hv-*.log
 
 
 
-#### ===== 2.  =====
+#### ===== 12.  =====
 Readout prep: L1OFFSET (ECal 66, HCal 63), 5 samples, central L1As
-# Q I DON'T HAVE ACCESS TO THISDONT 
-# UNDERSTAND THIS
+And you also need ldmx access
 After this, NO other pftool until the run is over (any pftool start switches the central L1As off).
 ```bash
 bash /u1/ldmx/esa26-runs/prep.sh
 ```
 Good: four lines "2 enabled (expect 2)". Full output of one: bash /u1/ldmx/esa26-runs/prep-one.sh l2
 
-#### ===== 3. =====
-NOT CLEAR TO ME !!!!
+#### ===== 13. =====
+NOT INVESTIGATED
 2 min test run
 ```bash
 cd /u1/ldmx/ldmx-firmware/software/scripts
@@ -482,7 +564,7 @@ Menaing that hcal is used and hcal trigger.
 
 Note that you need:
 ```bash
-ssh -XY srv-esa
+ssh -X srv-esa
 ```
 in order for the GUI to appear on your local machinw, and given that your short hand for the ldmx server is `srv-esa`.
 
