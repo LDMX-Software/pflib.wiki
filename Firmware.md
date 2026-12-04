@@ -1,4 +1,4 @@
-Firmware available on [Google Drive](https://drive.google.com/drive/u/0/folders/1idyBC5C-T-S8Z0fHYMGeBwHsVo6OhXoj) hosted by Jeremy.
+Firmware available on [Google Drive](https://drive.google.com/drive/u/0/folders/1idyBC5C-T-S8Z0fHYMGeBwHsVo6OhXoj) hosted by Jeremy and developed in [slaclab/ldmx-firmware](https://github.com/slaclab/ldmx-firmware) where the more recent versions are posted as releases.
 
 # Status Check
 
