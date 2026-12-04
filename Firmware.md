@@ -76,8 +76,15 @@ where `<PCI-address>` looks like `NNNN:MM:XX.Y` and is what was presented in `ls
 
 # Versions
 
-## Esa25EcalBittware
+## CaloBittware
 For the Bittware card with focus on HcalBackplane or Ecal Single Module Motherboard (SMM).
+Formerly developed under the name `Esa25EcalBittware` but updated to acknowledge that it can and should
+be used for both calorimeters and evolve into a general enough block that can handle more fibers as the
+detector grows in size.
+
+### CaloBittware-0x01000000-20261027091131-eichl008-86dd052f
+- rename and re-organization to make shared development easier
+- version _before_ rush of development during cosmic test stand at the end of 2026
 
 ### Esa25EcalBittware-0xFFFFFFFF-20251214130420-jmmans-8fb766f2
 Add an extra "soft" optical-link reset
