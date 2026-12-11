@@ -161,6 +161,8 @@ For the ZCU and focused on fiberless connections where the HGCROC Board is conne
 ### hcal-zcu102-20261015_140801-8f131b1f
 Patched handling of buffer and fast commands to enable multi-sampling.
 
+:warning: some suspicion that the queuing system enabled in this firmware is not collecting the correct event always
+
 ### hcal-zcu102-20250529_120007-10dbd92
 Patched an issue with the data alignment causing nibbles of data to be shuffled within a word.
 
