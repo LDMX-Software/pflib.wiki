@@ -82,9 +82,14 @@ Formerly developed under the name `Esa25EcalBittware` but updated to acknowledge
 be used for both calorimeters and evolve into a general enough block that can handle more fibers as the
 detector grows in size.
 
+### CaloBittware-0x01000300-20261218102510-eichl008-b4c6ca0a
+- piles of patches and bug fixes from running with the cosmic test stand at SLAC ESA
+- https://github.com/slaclab/ldmx-firmware/releases/tag/calo-bittware%2F2026.10.27
+
 ### CaloBittware-0x01000000-20261027091131-eichl008-86dd052f
 - rename and re-organization to make shared development easier
 - version _before_ rush of development during cosmic test stand at the end of 2026
+- https://github.com/slaclab/ldmx-firmware/releases/tag/calo-bittware%2F2026.10.27
 
 ### Esa25EcalBittware-0xFFFFFFFF-20251214130420-jmmans-8fb766f2
 Add an extra "soft" optical-link reset
@@ -103,10 +108,12 @@ This firmware is for the ZCU102 optically connected to an HcalBackplane or Ecal 
 
 ### dualtarget-zcu102-20261204_113819-250bb096
 - bug patches to buffer handling to enable faster data collection
+- https://github.com/slaclab/ldmx-firmware/releases/tag/zcu%2F2026.12.04
 
 ### dualtarget-zcu102-20261015_144517-8f131b1f
 - refactor structure and clock domain of blocks intending to be shared with APx
 - add trigpath support for second ECON-T2 within the decoding, firmware histograms, and trigger decision
+- https://github.com/slaclab/ldmx-firmware/releases/tag/zcu%2F2026.10.15
 
 ### dualtarget-zcu102-20260819_091245-a1455424
 - completely isolate trigger path to mimic final system where trig and data paths live on different chips
@@ -161,13 +168,13 @@ For the ZCU and focused on fiberless connections where the HGCROC Board is conne
 ### hcal-zcu102-20261221_123019-b9580251
 - Updated major version to distinguish firmware with multi-sampling (this one) from firmware without (2025).
 - Patched fast control block to avoid occasional double-signal
+- https://github.com/slaclab/ldmx-firmware/releases/tag/fiberless%2F2026.12.21
 
 ### hcal-zcu102-20261015_140801-8f131b1f
-Patched handling of buffer and fast commands to enable multi-sampling.
-
-:warning: some suspicion that the queuing system enabled in this firmware is not collecting the correct event always
-
-:warning: I forgot to bump the version number of the firmware, so this image should not be used to avoid confusion in the software.
+- Patched handling of buffer and fast commands to enable multi-sampling.
+- :warning: some suspicion that the queuing system enabled in this firmware is not collecting the correct event always
+- :warning: I forgot to bump the version number of the firmware, so this image should not be used to avoid confusion in the software.
+- https://github.com/slaclab/ldmx-firmware/releases/tag/zcu%2F2026.10.15
 
 ### hcal-zcu102-20250529_120007-10dbd92
 Patched an issue with the data alignment causing nibbles of data to be shuffled within a word.
