@@ -5,9 +5,9 @@ When connected to an HGCROC board via an lpGBT, we are unable to construct the n
 
 **Context** (more detail): https://github.com/LDMX-Software/pflib/issues/443
 
-**Fix** (untested): Solder some spare GPIO pins from the lpGBT to the I2C master outputs and manually construct the readback command we need.
+**Fix** (untested): Solder some spare GPIO pins from the lpGBT to the I2C master outputs on the Hcal Backplane and manually construct the readback command we need in software.
 
-**Design Change**: Switch away from MAX5825 or add traces that connect the spare GPIO pins to the I2C master like the "fix".
+**Design Change**: Switch away from MAX5825 on the HGCROC board or add traces that connect the spare GPIO pins to the I2C master like the "fix" on the Hcal Backplane.
 
 
 ## Pulse Signal Cross Talk
