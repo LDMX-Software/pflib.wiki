@@ -10,6 +10,7 @@ This page is meant to detail known test stand configurations that pflib should s
 ### Data Receivers
 - **Bittware**: a Xilinx Bittware FPGA hosted by a computer that can act as a "DAQ Server"
 - **ZCU**: AMD Zynq UltraScale ZCU102 board which has an FPGA subcomponent and a (low-power) CPU 
+- **APx**: receiver for calorimeter trigger links in final system, ethernet connected to "DAQ Server"
 
 This means there are 5 different hardware configurations that pflib should support: `Ecal Bittware`, `Ecal ZCU`, `Hcal Bittware`, `Hcal ZCU`, and `Hcal Fiberless`.
 
@@ -17,4 +18,4 @@ This means there are 5 different hardware configurations that pflib should suppo
 - **UMN**: has all the hardware necessary to test all 5 different hardware configurations (although not at the same time)
 - **Lund**: `Hcal Fiberless`
 - **UVA**: `Hcal Bittware`
-- **SLAC**: `Hcal Bittware` and `Ecal Bittware` on the same host, maybe a ZCU?
+- **SLAC**: `Hcal Bittware` and `Ecal Bittware` on the same host, `Hcal APx` and `Ecal APx`

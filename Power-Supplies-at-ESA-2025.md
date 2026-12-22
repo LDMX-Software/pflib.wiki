@@ -1,3 +1,4 @@
+# :warning: Moved to [LDMX-Software/power-supply-control](https://github.com/LDMX-Software/power-supply-control)
 
 # HCal LV
 
